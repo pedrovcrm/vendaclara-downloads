@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demonstração do VendaClara Intelligence com dados fictícios</title>
+<meta name="description" content="Explore, com dados fictícios, como o VendaClara Intelligence organiza divergências de repasse, alertas de margem, alterações de tarifa, publicidade, promoções e o acompanhamento de cada caso.">
+<link rel="canonical" href="https://www.vendaclara.workers.dev/demo.html">
+<style>
+:root{--brand:#1a5cff;--brand2:#e8efff;--fg:#14171f;--fg2:#4a5160;--fg3:#7a8191;--line:#e3e6ec;--bg:#f5f6f8;--ok:#127a43;--okbg:#e7f6ee;--warn:#8a5a00;--warnbg:#fff4dc;--bad:#b42318;--badbg:#fdecea}
+*{box-sizing:border-box;min-width:0}html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:22px max(4vw,16px) 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.m{font-weight:800;color:var(--brand);text-decoration:none;font-size:18px}.m span{color:var(--fg)}
+.selo{font-size:13px;font-weight:650;color:var(--ok);background:var(--okbg);border-radius:999px;padding:5px 12px}
+h1{font-size:clamp(28px,4.4vw,40px);line-height:1.12;letter-spacing:-.02em;margin:26px 0 10px;text-wrap:balance}
+h2{font-size:20px;margin:30px 0 10px}
+.lead{font-size:18px;color:var(--fg2);max-width:46em;margin:0 0 18px}
+.c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:12px}
+.drop{border:2px dashed #b9c4dc;border-radius:14px;background:#fff;padding:26px 20px;text-align:center}
+.drop.sobre{border-color:var(--brand);background:var(--brand2)}
+.drop p{margin:6px 0;color:var(--fg2)}
+.bt{display:inline-block;border:0;border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-weight:650;padding:11px 18px;cursor:pointer}
+.bt.sec{background:#fff;color:var(--brand);border:1px solid #b9c4dc}.bt.perigo{background:#fff;color:var(--bad);border:1px solid #f0b8b2}
+.bt:focus-visible,input:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+label.op{display:inline-flex;gap:8px;align-items:center;font-size:15px;color:var(--fg2);margin-top:12px}
+.pv{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px;margin-top:14px}
+.pv div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--fg2)}
+.pv b{display:block;color:var(--fg);font-size:15px;margin-bottom:2px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:10px}
+.k div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.k span{display:block;font-size:13px;color:var(--fg2)}.k b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.k small{color:var(--fg3);font-size:12.5px}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.inv{border-left:4px solid var(--warn)}.rec{border-left:4px solid var(--fg3)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--fg3);font-weight:600}.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.s{overflow-x:auto}.aj{font-size:13px;color:var(--fg3)}
+.msg{border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}
+.msg.erro{background:var(--badbg);color:var(--bad)}.msg.aviso{background:var(--warnbg);color:var(--warn)}.msg.ok{background:var(--okbg);color:var(--ok)}
+.sint{background:#f1ecff;color:#5a32b8;font-weight:650;padding:8px 12px;border-radius:8px;margin-top:12px}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+.cta{background:var(--brand2);border-radius:16px;padding:20px 22px;margin-top:30px}.cta h2{margin:0 0 6px}.cta p{margin:0 0 12px;color:var(--fg2)}
+.cta a{color:var(--brand);font-weight:650}
+footer{font-size:13px;color:var(--fg3);margin-top:36px}
+[hidden]{display:none!important}
+@media (max-width:720px){.dois{grid-template-columns:1fr}}
+</style>
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}.tabs button{border:1px solid #b9c4dc;background:#fff;color:var(--brand);border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.fixo{position:sticky;top:0;z-index:5;background:#5a32b8;color:#fff;font-weight:700;text-align:center;padding:8px 12px;font-size:14px}
+.acao{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;cursor:pointer}
+.acao:hover{border-color:var(--brand)}.acao .t{font-weight:650}.acao .m{font-size:13px;color:var(--fg3)}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:2px 8px;margin-right:6px;background:var(--bg);color:var(--fg2)}
+.tag.exp{background:var(--warnbg);color:var(--warn)}
+.det{background:#fff;border:2px solid var(--brand);border-radius:14px;padding:16px 18px;margin-top:12px}
+.det h3{margin:0 0 8px}.det pre{white-space:pre-wrap;font:inherit;background:var(--bg);padding:10px;border-radius:8px;margin:6px 0}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid #b9c4dc}
+</style>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfwd95efmc");</script></head><body>
+<div class="fixo">DEMONSTRAÇÃO COM DADOS FICTÍCIOS · não é uma loja real nem o aplicativo em funcionamento</div>
+<div class="w">
+<header><a class="m" href="index.html">◆ Venda<span>Clara</span></a><span class="selo">Sem instalar nada</span></header>
+<h1>Como o VendaClara Intelligence organiza o dinheiro da sua loja</h1>
+<p class="lead">Esta página mostra, com uma loja <b>fictícia</b>, o que a Central de Ações Financeiras do VendaClara Intelligence faz com os dados de um vendedor: aponta o que conferir, explica cada cálculo e acompanha cada caso. O aplicativo completo está em <b>beta fechado</b> e ainda não está à venda.</p>
+<div class="msg aviso">Os números abaixo foram gerados pelos mesmos cálculos do aplicativo, aplicados a uma loja inventada. Valores "potencialmente recuperáveis" são hipóteses a conferir, não dinheiro garantido.</div>
+
+<div class="k" id="totais" style="margin-top:16px"></div>
+
+<div class="tabs" role="tablist" id="abas">
+  <button role="tab" data-aba="acoes" aria-selected="true">Ações a conferir</button>
+  <button role="tab" data-aba="casos">Acompanhamento de casos</button>
+  <button role="tab" data-aba="ads">Publicidade</button>
+  <button role="tab" data-aba="promo">Promoções</button>
+  <button role="tab" data-aba="modulos">O que foi analisado</button>
+</div>
+
+<section data-painel="acoes">
+  <p class="aj">Filtrar: <select id="filtro"></select> · clique em uma ação para ver o cálculo, a evidência e o próximo passo.</p>
+  <div id="lista"></div>
+</section>
+<section data-painel="casos" hidden>
+  <p class="aj">Cada divergência vira um caso com etapas. Algumas etapas só o vendedor pode marcar (por exemplo, "confirmado pelo vendedor" ou "valor recuperado"): o aplicativo nunca conclui sozinho que houve recuperação. Experimente mudar a etapa; nada é salvo.</p>
+  <div id="casos"></div>
+</section>
+<section data-painel="ads" hidden>
+  <p class="aj">Rentabilidade da publicidade por anúncio, no mês. A receita atribuída é a informada pelo Mercado Livre; não prova que a venda não aconteceria sem o anúncio.</p>
+  <div class="c s"><table><thead><tr><th>Anúncio</th><th class="n">Gasto</th><th class="n">Receita atribuída</th><th class="n">ACOS</th><th class="n">ACOS de equilíbrio</th><th class="n">Margem depois dos anúncios</th><th>Situação</th></tr></thead><tbody id="ads"></tbody></table></div>
+  <p class="aj">Para fazer essa conta com o seu produto: <a href="calculadora.html#publicidade">calculadora de publicidade grátis</a>.</p>
+</section>
+<section data-painel="promo" hidden>
+  <p class="aj">Desconto da promoção: <select id="desc"></select> · margem desejada de 10%. Para fazer a conta com o seu produto: <a href="calculadora.html#promocao">simulador de promoção grátis</a>.</p>
+  <div class="c s"><table><thead><tr><th>Produto</th><th class="n">Preço</th><th class="n">Com desconto</th><th class="n">Sobra normal</th><th class="n">Sobra na promoção</th><th class="n">Desconto máx. sem prejuízo</th><th>Veredito</th></tr></thead><tbody id="promo"></tbody></table></div>
+</section>
+<section data-painel="modulos" hidden><div class="c"><ul id="modulos"></ul></div></section>
+
+<div class="cta">
+  <h2>Quer ver isso com os seus números?</h2>
+  <p>Comece pelo <a href="check.html">VendaClara Check</a>: abra o relatório de Liberações do Mercado Pago no navegador, sem enviar o arquivo. Ou entre na <a href="prelancamento.html?origem=demo">lista do beta</a> do aplicativo completo.</p>
+</div>
+<footer><p>Demonstração com dados fictícios. VendaClara não é afiliado ao Mercado Livre nem ao Mercado Pago. <a href="privacidade.html">Privacidade</a></p></footer>
+</div>
+<script src="calculo.js"></script>
+<script src="demo-dados.js"></script>
+<script src="demo-app.js"></script>
+</body>
+</html>

@@ -44,7 +44,10 @@ ul.nao li:before{content:"–";color:var(--fg3)}
 details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:650;font-size:17px}details p{color:var(--fg2);margin:10px 0 0}
 footer{padding:40px 0;border-top:1px solid var(--line);font-size:14px;color:var(--fg3)}footer .w{display:flex;gap:24px;flex-wrap:wrap}
 .selo{display:inline-flex;gap:8px;align-items:center;background:var(--okbg);color:var(--ok);font-weight:650;font-size:14px;border-radius:20px;padding:5px 12px;margin-bottom:18px}
-@media(max-width:860px){.hero h1{font-size:34px}.g3,.g2,.preco{grid-template-columns:1fr}nav.m{display:none}h2{font-size:27px}section{padding:52px 0}}
+.cl.x{background:var(--warnbg);color:var(--warn)}
+.card .lk{display:inline-block;margin-top:12px;font-weight:650;text-decoration:none}
+.g3.f .card{display:flex;flex-direction:column}.g3.f .card .lk{margin-top:auto;padding-top:12px}
+@media(max-width:860px){.hero h1{font-size:34px}.hero{padding:36px 0 28px}.hero p.l{font-size:17px;margin-bottom:22px}.selo{font-size:13px}.ctas .btn{width:100%;justify-content:center}header.top .btn.peq{padding:7px 11px;font-size:14px}.g3,.g2,.preco{grid-template-columns:1fr}nav.m{display:none}h2{font-size:27px}section{padding:52px 0}}
 </style>
 <style>
 .calc{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start;margin:28px 0 40px}
@@ -58,17 +61,20 @@ footer{padding:40px 0;border-top:1px solid var(--line);font-size:14px;color:var(
 .campo input{width:100%;border:0;outline:0;font:inherit;padding:10px 6px;text-align:right;background:transparent}
 .campo .in:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand2)}
 .res{position:sticky;top:84px}
-.linha{display:flex;justify-content:space-between;padding:6px 0;color:var(--fg2);font-size:15.5px}
+.linha{display:flex;justify-content:space-between;padding:6px 0;color:var(--fg2);font-size:15.5px}.linha[hidden]{display:none}
 .linha b{color:var(--fg)}.linha.tot{border-top:2px solid var(--line);margin-top:6px;padding-top:12px;font-size:18px}
 .big{font-size:40px;font-weight:800;letter-spacing:-.02em;margin:2px 0}
 .pos{color:var(--ok)}.neg{color:#b42318}
 .aviso{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;margin-top:14px}
+.sim{margin:0 0 40px}.sim h2{font-size:24px;margin:0 0 6px}.sim>p{color:var(--fg2);margin:0 0 14px;max-width:760px}
+.sim .calc{margin:0}
 .beta{background:var(--brand2);border-radius:16px;padding:22px 24px;margin:0 0 48px}
 .beta h2{margin:0 0 6px;font-size:22px}.beta p{margin:0 0 14px;color:var(--fg2)}
 h1.t{font-size:38px;line-height:1.15;letter-spacing:-.02em;margin:36px 0 10px}
 p.sub{color:var(--fg2);font-size:18px;max-width:760px;margin:0}
 @media (max-width:860px){.calc{grid-template-columns:1fr}.res{position:static}h1.t{font-size:30px}.campo{grid-template-columns:1fr 130px}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora VendaClara para vendedores do Mercado Livre", "url": "https://www.vendaclara.workers.dev/calculadora.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Qualquer navegador", "isAccessibleForFree": true, "inLanguage": "pt-BR", "description": "Calculadora gratuita de quanto sobra de cada venda no Mercado Livre, com preço mínimo, preço para a margem desejada, simulador de promoção e calculadora de ACOS e ROAS de equilíbrio. A tarifa e o frete são informados pelo vendedor.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "publisher": {"@type": "Organization", "name": "VendaClara", "url": "https://www.vendaclara.workers.dev/"}, "featureList": ["Sobra por venda e preço mínimo", "Preço para a margem desejada", "Simulador de promoção com desconto máximo", "ACOS e ROAS de equilíbrio"]}</script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfwd95efmc");</script></head>
 <body>
 <header class="top"><div class="w">
@@ -87,7 +93,7 @@ p.sub{color:var(--fg2);font-size:18px;max-width:760px;margin:0}
       <div class="campo"><label for="custo">Custo do produto<small>quanto você paga ou gasta para produzir</small></label><div class="in"><span>R$</span><input id="custo" inputmode="decimal" value="18,00"></div></div>
       <div class="campo"><label for="tarifa">Tarifa de venda (%)<small>confira a porcentagem do seu anúncio no Mercado Livre</small></label><div class="in"><input id="tarifa" inputmode="decimal" value="" placeholder="ex.: 14"><span>%</span></div></div>
       <div class="campo"><label for="fixa">Custo fixo por unidade<small>valor em reais cobrado além da porcentagem, se aparecer no seu anúncio ou no simulador da sua conta</small></label><div class="in"><span>R$</span><input id="fixa" inputmode="decimal" value="0"></div></div>
-      <div class="campo"><label for="frete">Frete pago por você<small>o valor que sai do seu bolso nesta venda</small></label><div class="in"><span>R$</span><input id="frete" inputmode="decimal" value="0"></div></div>
+      <div class="campo"><label for="frete">Frete pago por você<small>o valor que sai do seu bolso nesta venda. Abaixo de R$ 79, quem envia produto novo por Full, Coleta ou Agência também paga envio, mesmo com o frete pago pelo comprador</small></label><div class="in"><span>R$</span><input id="frete" inputmode="decimal" value="0"></div></div>
       <div class="campo"><label for="imposto">Imposto sobre a venda (%)<small>a alíquota do seu regime; confirme com o contador</small></label><div class="in"><input id="imposto" inputmode="decimal" value="" placeholder="ex.: 6"><span>%</span></div></div>
       <div class="campo"><label for="outros">Embalagem e outros custos<small>opcional</small></label><div class="in"><span>R$</span><input id="outros" inputmode="decimal" value="0"></div></div>
       <div class="campo"><label for="ads">Publicidade (% do preço)<small>opcional, se você anuncia</small></label><div class="in"><input id="ads" inputmode="decimal" value="0"><span>%</span></div></div>
@@ -112,6 +118,66 @@ p.sub{color:var(--fg2);font-size:18px;max-width:760px;margin:0}
       <div class="aviso"><b>É uma simulação.</b> A tarifa e o imposto são os que <b>você</b> informa: a calculadora não consulta o Mercado Livre e não usa valores oficiais. Confira sempre a tarifa e o frete reais de cada venda no Mercado Livre e o imposto com o seu contador.</div>
     </div>
   </div>
+
+  <section class="sim" id="promocao">
+    <h2>Simulador de promoção: até quanto dá para dar de desconto?</h2>
+    <p>Usa os dados da venda acima. Informe o desconto da campanha e, se o Mercado Livre bancar uma parte dele, quanto. A conta mostra o desconto máximo sem prejuízo e quantas vendas a mais seriam necessárias para manter o que sobra. <a href="promocao-desconto-sem-prejuizo-mercado-livre.html">Entenda a conta</a>.</p>
+    <div class="calc">
+      <div class="cx">
+        <div class="campo"><label for="desc">Desconto da promoção (%)<small>sobre o preço de venda acima</small></label><div class="in"><input id="desc" inputmode="decimal" value="10"><span>%</span></div></div>
+        <div class="campo"><label for="parteml">Parte do desconto bancada pelo Mercado Livre (%)<small>0 se você banca tudo; aparece nas condições da campanha</small></label><div class="in"><input id="parteml" inputmode="decimal" value="0"><span>%</span></div></div>
+        <div class="aviso"><b>Simplificação:</b> tarifa, imposto e publicidade são calculados sobre o preço menos a <b>sua</b> parte do desconto, e o frete é o que você informou acima. Confira no Mercado Livre como a campanha cobra a tarifa e se o novo preço muda a faixa de envio.</div>
+      </div>
+      <div class="cx res">
+        <div class="linha"><span>Preço para o comprador</span><b id="p-comprador"></b></div>
+        <div class="linha"><span>Sua parte do desconto</span><b id="p-vendedor"></b></div>
+        <div class="linha"><span>Parte do Mercado Livre</span><b id="p-ml"></b></div>
+        <div class="linha tot"><span>Sobra por venda com a promoção</span><b id="p-sobra"></b></div>
+        <div class="big" id="p-margem"></div>
+        <div class="linha"><span>Sobra sem a promoção</span><b id="p-antes"></b></div>
+        <div class="linha"><span>Desconto máximo sem prejuízo</span><b id="p-max"></b></div>
+        <div class="linha" id="l-pmeta" hidden><span id="t-pmeta">Desconto máximo mantendo a margem</span><b id="p-maxmeta"></b></div>
+        <div class="linha"><span>Vendas a mais para manter a sobra total</span><b id="p-volume"></b></div>
+        <div class="aviso" id="p-faixa" hidden>O preço promocional cruza uma faixa da tabela de envio (R$ 79, R$ 49 ou R$ 19): o custo de envio pode mudar. Confira o valor no seu anúncio.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sim" id="publicidade">
+    <h2>Calculadora de publicidade: ACOS e ROAS de equilíbrio</h2>
+    <p>Usa os dados da venda acima, sem o campo de publicidade. Mostra até quanto você pode gastar em anúncios (Mercado Ads) por venda atribuída sem ter prejuízo, e o ROAS necessário para manter a margem que você quer. <a href="roas-minimo-mercado-ads.html">Entenda a conta</a>.</p>
+    <div class="calc">
+      <div class="cx">
+        <div class="campo"><label for="acos">ACOS atual (%)<small>opcional: gasto ÷ receita das vendas atribuídas ao anúncio</small></label><div class="in"><input id="acos" inputmode="decimal" value="" placeholder="ex.: 12"><span>%</span></div></div>
+        <div class="campo"><label for="margemads">Margem que você quer depois da publicidade (%)</label><div class="in"><input id="margemads" inputmode="decimal" value="" placeholder="ex.: 8"><span>%</span></div></div>
+        <div class="campo"><label for="receitaads">Receita prevista com vendas atribuídas<small>opcional, no período (ex.: mês)</small></label><div class="in"><span>R$</span><input id="receitaads" inputmode="decimal" value="" placeholder="ex.: 5.000"></div></div>
+        <div class="aviso"><b>Limites da conta:</b> vale por venda atribuída ao anúncio e com a tarifa e o frete que você informou. Não considera vendas orgânicas que o anúncio possa trazer indiretamente nem diferenças de tarifa entre anúncios. O Mercado Ads trabalha com ROAS objetivo: o ROAS de equilíbrio é o mínimo para não ter prejuízo.</div>
+      </div>
+      <div class="cx res">
+        <div class="linha"><span>Margem antes da publicidade</span><b id="a-margem"></b></div>
+        <div class="linha tot"><span>ACOS de equilíbrio</span><b id="a-acoseq"></b></div>
+        <div class="linha"><span>ROAS de equilíbrio</span><b id="a-roaseq"></b></div>
+        <div class="linha" id="l-ameta" hidden><span id="t-ameta">ROAS para manter a margem</span><b id="a-roasmeta"></b></div>
+        <div class="linha" id="l-alim" hidden><span>Gasto máximo sem prejuízo no período</span><b id="a-lim"></b></div>
+        <div class="linha" id="l-alimmeta" hidden><span>Gasto máximo mantendo a margem</span><b id="a-limmeta"></b></div>
+        <div class="linha" id="l-adepois" hidden><span>Sobra por venda com o ACOS atual</span><b id="a-depois"></b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="beta" id="check">
+    <h2>Já vende? Confira o relatório de Liberações em segundos</h2>
+    <p>O <b>VendaClara Check</b> (experimental) lê o relatório de Liberações do Mercado Pago no seu navegador e mostra tarifas, envio, reembolsos e o que merece conferência. O arquivo não sai do seu computador e não precisa de cadastro.</p>
+    <a class="btn" href="check.html">Abrir o VendaClara Check</a>
+  </section>
+
+  <section class="beta" id="diagnostico">
+    <h2>Você sabe quanto realmente sobra das suas vendas no Mercado Livre?</h2>
+    <p>O VendaClara está oferecendo um <b>diagnóstico financeiro gratuito</b> para vendedores do marketplace. Analisamos o relatório de Liberações do Mercado Pago para mostrar tarifas, custos de envio, retenções, devoluções, cobranças posteriores e movimentações que merecem conferência. Se você informar o custo de cada venda, mostramos também os produtos com baixa rentabilidade.</p>
+    <p>Você não precisa instalar nenhum programa, compartilhar sua senha ou dar acesso à sua conta. A análise é individual, gratuita e sem compromisso. Não prometemos recuperar valores: mostramos o que vale conferir.</p>
+    <p><a class="btn" id="cta-diagnostico" href="mailto:vendaclara4@gmail.com?subject=Quero%20o%20diagn%C3%B3stico%20gratuito">Quero o diagnóstico gratuito</a></p>
+    <p class="nota">Escreva para <b>vendaclara4@gmail.com</b>. Antes de enviar qualquer arquivo, explicamos o que mandar e como seus dados são tratados (<a href="privacidade.html">política de privacidade, seção 3.1</a>). <a href="exemplo-diagnostico.html">Veja um exemplo com dados fictícios</a>.</p>
+  </section>
 
   <section class="beta" id="beta">
     <h2>Quer essa conta com os seus pedidos reais?</h2>
@@ -154,8 +220,34 @@ p.sub{color:var(--fg2);font-size:18px;max-width:760px;margin:0}
     var lt=document.getElementById("l-t2");lt.hidden=!tv;
     if(tv){var l2=r.sobraTarifa2;document.getElementById("t-t2").textContent="Com tarifa de "+pct(num("tarifa2"))+", sobra";set("r-t2",brl(l2)+(p>0?" ("+pct(l2/p*100)+")":""),l2<0?"neg":"");}
   }
-  ids.forEach(function(i){document.getElementById(i).addEventListener("input",calc);});
-  calc();
+  function entrada(){var mv=val("meta").trim();return {preco:num("preco"),custo:num("custo"),tarifa:num("tarifa"),fixa:num("fixa"),frete:num("frete"),imposto:num("imposto"),outros:num("outros"),ads:num("ads"),meta:mv?num("meta"):null};}
+  function promo(){
+    var e=entrada(),r=C.promocao(e,num("desc"),num("parteml")),brl=C.brl,pct=C.pct;
+    function pc(x){return x===null?"—":pct(x*100);}
+    set("p-comprador",brl(r.precoComprador));set("p-vendedor",brl(-r.descontoVendedor));set("p-ml",brl(r.descontoML));
+    set("p-sobra",brl(r.sobraDepois),r.sobraDepois<0?"neg":"pos");
+    set("p-margem",r.margemDepois!==null?pct(r.margemDepois*100)+" de margem":"—",r.sobraDepois<0?"big neg":"big pos");
+    set("p-antes",brl(r.sobraAntes));
+    set("p-max",r.descontoMaxSemPrejuizo===null?"o desconto não sai da sua margem":pc(r.descontoMaxSemPrejuizo));
+    var lm=document.getElementById("l-pmeta");lm.hidden=e.meta===null;
+    if(e.meta!==null){document.getElementById("t-pmeta").textContent="Desconto máximo mantendo "+pct(e.meta)+" de margem";set("p-maxmeta",r.descontoMaxMeta===null?"—":pc(r.descontoMaxMeta));}
+    set("p-volume",r.volumeExtra===null?(r.sobraDepois<=0?"nenhum volume compensa: cada venda dá prejuízo":"—"):"+"+pct(r.volumeExtra*100));
+    document.getElementById("p-faixa").hidden=!r.cruzaFaixa;
+  }
+  function ads(){
+    var e=entrada(),mt=val("margemads").trim(),rc=val("receitaads").trim(),ac=val("acos").trim(),brl=C.brl,pct=C.pct;
+    var r=C.publicidade(e,ac?num("acos"):null,mt?num("margemads"):null,rc?num("receitaads"):null);
+    function x(v){return v===null?"—":v.toFixed(2).replace(".",",")+"x";}
+    set("a-margem",r.margemAntes===null?"—":pct(r.margemAntes*100),r.sobraAntes<0?"neg":"");
+    set("a-acoseq",r.acosEquilibrio===null?"sem margem para anúncios":pct(r.acosEquilibrio*100));set("a-roaseq",x(r.roasEquilibrio));
+    document.getElementById("l-ameta").hidden=!mt;if(mt){document.getElementById("t-ameta").textContent="ROAS para manter "+pct(num("margemads"))+" de margem";set("a-roasmeta",r.roasMeta===null?"margem impossível com esses custos":x(r.roasMeta));}
+    document.getElementById("l-alim").hidden=!rc;if(rc)set("a-lim",r.limiteInvestimento===null?"—":brl(r.limiteInvestimento));
+    document.getElementById("l-alimmeta").hidden=!(rc&&mt);if(rc&&mt)set("a-limmeta",r.limiteInvestimentoMeta===null?"—":brl(r.limiteInvestimentoMeta));
+    document.getElementById("l-adepois").hidden=!ac;if(ac)set("a-depois",brl(r.sobraDepois)+" ("+pct(r.margemDepois*100)+")",r.sobraDepois<0?"neg":"");
+  }
+  function tudo(){calc();promo();ads();}
+  ids.concat(["desc","parteml","acos","margemads","receitaads"]).forEach(function(i){document.getElementById(i).addEventListener("input",tudo);});
+  tudo();
 })();
 </script>
 <script>/* contagem agregada de visitas por página e origem: sem cookies, sem IP, sem dados pessoais */

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relatório de Liberações do Mercado Pago: como ler e o que conferir · VendaClara</title>
+<meta name="description" content="Como baixar e ler o relatório de Liberações do Mercado Pago sendo vendedor do Mercado Livre: o que cada movimentação significa, por que liberação não é venda do período e o que vale conferir.">
+<link rel="canonical" href="https://www.vendaclara.workers.dev/relatorio-de-liberacoes-mercado-pago.html">
+<meta property="og:title" content="Relatório de Liberações do Mercado Pago: como ler e o que conferir"><meta property="og:description" content="O que cada movimentação significa, por que liberação não é venda do período e o que vale conferir."><meta property="og:type" content="article">
+<style>
+:root{--fg:#14171f;--fg2:#4a5160;--fg3:#6b7280;--line:#e3e6ec;--bg:#f6f7f9;--brand:#1a5cff;--brand2:#e8efff;--ok:#127a4a;--okbg:#e6f5ee;--warn:#9a5b00;--warnbg:#fff4e0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}img{max-width:100%;display:block}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+header.top .w{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:750;font-size:19px;color:var(--fg);text-decoration:none}
+.logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#1a5cff,#5aa2ff);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+nav.m{margin-left:auto;display:flex;gap:22px;font-size:15px}nav.m a{color:var(--fg2);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;font-weight:650;text-decoration:none;padding:13px 22px;border-radius:10px;font-size:16px;border:1px solid var(--brand)}
+.btn:hover{filter:brightness(1.07)}.btn.sec{background:#fff;color:var(--fg);border-color:#cfd4dd}.btn.peq{padding:8px 14px;font-size:14.5px}
+.hero{padding:72px 0 40px;background:linear-gradient(180deg,#f3f6ff 0%,#fff 100%)}
+.hero h1{font-size:48px;line-height:1.1;letter-spacing:-.025em;margin:0 0 18px;max-width:820px}
+.hero p.l{font-size:20px;color:var(--fg2);max-width:720px;margin:0 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.nota{font-size:14px;color:var(--fg3);margin-top:12px}
+.shot{margin:44px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(20,30,60,.12)}
+.shot figcaption,.cap{font-size:13.5px;color:var(--fg3);padding:10px 14px;background:#fafbfc;border-top:1px solid var(--line)}
+section{padding:72px 0}section.alt{background:var(--bg)}
+h2{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:0 0 14px}h3{font-size:19px;margin:0 0 6px}
+.sub{color:var(--fg2);font-size:18px;max-width:760px;margin:0 0 36px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.card p{margin:0;color:var(--fg2);font-size:16px}
+.num{font-size:13px;font-weight:700;color:var(--brand);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.cl{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;margin-bottom:10px}
+.cl.m{background:#e6f5ee;color:#0b5c37}.cl.e{background:#e8efff;color:#1747c2}.cl.h{background:#f1f2f5;color:#5b6272;border:1px dashed #c4c9d3}
+ul.ok{list-style:none;padding:0;margin:0}ul.ok li{padding:7px 0 7px 30px;position:relative;color:var(--fg2)}ul.ok li:before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:800}
+ul.nao li:before{content:"–";color:var(--fg3)}
+.preco{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
+.box{border:2px solid var(--brand);border-radius:16px;padding:32px;background:#fff}
+.valor{font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1}.valor small{font-size:18px;font-weight:600;color:var(--fg3);letter-spacing:0}
+.comp{border:1px solid var(--line);border-radius:16px;padding:28px;background:var(--bg)}
+.comp table{width:100%;border-collapse:collapse;font-size:15.5px}.comp td{padding:10px 0;border-bottom:1px solid var(--line)}.comp td:last-child{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:650;font-size:17px}details p{color:var(--fg2);margin:10px 0 0}
+footer{padding:40px 0;border-top:1px solid var(--line);font-size:14px;color:var(--fg3)}footer .w{display:flex;gap:24px;flex-wrap:wrap}
+.selo{display:inline-flex;gap:8px;align-items:center;background:var(--okbg);color:var(--ok);font-weight:650;font-size:14px;border-radius:20px;padding:5px 12px;margin-bottom:18px}
+.cl.x{background:var(--warnbg);color:var(--warn)}
+.card .lk{display:inline-block;margin-top:12px;font-weight:650;text-decoration:none}
+.g3.f .card{display:flex;flex-direction:column}.g3.f .card .lk{margin-top:auto;padding-top:12px}
+@media(max-width:860px){.hero h1{font-size:34px}.hero{padding:36px 0 28px}.hero p.l{font-size:17px;margin-bottom:22px}.selo{font-size:13px}.ctas .btn{width:100%;justify-content:center}header.top .btn.peq{padding:7px 11px;font-size:14px}.g3,.g2,.preco{grid-template-columns:1fr}nav.m{display:none}h2{font-size:27px}section{padding:52px 0}}
+</style>
+<style>
+.art{max-width:760px;margin:0 auto;padding:28px 20px 60px}.art h1{font-size:34px;line-height:1.2;margin:14px 0 10px}.art h2{font-size:23px;margin:32px 0 8px}
+.art p,.art li{color:var(--fg2);font-size:17px}.art table{width:100%;border-collapse:collapse;margin:12px 0;font-size:16px}.art td,.art th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}.art td.r,.art th.r{text-align:right;white-space:nowrap}
+.art .ex{background:var(--bg);border-radius:12px;padding:14px 16px;font-size:15.5px}.art .cta{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:30px 0;background:#fff}
+.art code{background:var(--bg);border-radius:5px;padding:1px 5px;font-size:15px}
+@media(max-width:600px){.art h1{font-size:27px}.art table{font-size:14.5px}}
+</style>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfwd95efmc");</script></head>
+<body>
+<div class="art">
+<p><a href="index.html">◆ VendaClara</a> · <a href="check.html">VendaClara Check</a> · <a href="calculadora.html?origem=guia-liberacoes">Calculadora grátis</a></p>
+<h1>Relatório de Liberações do Mercado Pago: como ler e o que conferir</h1>
+<p class="nota" style="font-size:14px;margin:0">Atualizado em 27/11/2026</p>
+<div class="ex" style="border-left:4px solid var(--brand);margin:14px 0"><b>Resposta rápida:</b> o relatório de Liberações mostra o dinheiro que ficou disponível na sua conta do Mercado Pago no período, linha por linha: o pagamento de cada venda com a tarifa e o envio descontados, e também reembolsos, reclamações, retenções e outras cobranças. Ele não é a lista das vendas do período, e não mostra o custo dos seus produtos, então não dá o lucro sozinho.</div>
+
+<h2>Como baixar</h2>
+<ol>
+<li>Entre na sua conta do Mercado Pago pelo computador (o relatório só é gerado por lá).</li>
+<li>Abra <b>Relatórios e faturamento</b> e depois <b>Relatórios de pagamentos e extratos de conta</b>.</li>
+<li>Escolha <b>Liberações</b>, selecione o período (cada relatório cobre até 60 dias) e crie o relatório.</li>
+<li>Baixe em <b>CSV</b> se for usar em outra ferramenta, ou em Excel se for só ler.</li>
+</ol>
+<p>Os nomes dos menus podem mudar. A <a href="https://www.mercadopago.com.br/developers/pt/docs/reports/released-money/generate" rel="noopener">documentação do Mercado Pago</a> traz o caminho atualizado.</p>
+
+<h2>Liberação não é venda do período</h2>
+<p>O dinheiro de uma venda é liberado alguns dias depois do pagamento, conforme o prazo da sua conta e a entrega. Por isso, o relatório de novembro pode trazer vendas de outubro, e uma venda do fim de novembro pode só aparecer no relatório de dezembro. Reembolsos e reclamações também caem na data em que acontecem, não na data da venda.</p>
+<p>Na prática: use o relatório para saber <b>quanto dinheiro entrou e saiu</b> e o que foi descontado. Para saber quanto você vendeu no mês, use o relatório de vendas do Mercado Livre.</p>
+
+<h2>O que cada tipo de linha significa</h2>
+<table>
+<tr><th>No relatório</th><th>O que é</th><th>O que olhar</th></tr>
+<tr><td>Pagamento (<code>payment</code>)</td><td>Dinheiro de uma venda liberado. Traz o valor bruto, a tarifa de venda, o custo de envio e, quando houver, parcelamento, cupom e imposto retido.</td><td>Se a tarifa e o envio fazem sentido para o preço e o peso do produto.</td></tr>
+<tr><td>Envio (<code>shipping</code>)</td><td>Custo de envio cobrado separado do pagamento, por exemplo em carrinhos com mais de um produto.</td><td>Se não foi cobrado duas vezes para o mesmo pacote.</td></tr>
+<tr><td>Reembolso (<code>refund</code>)</td><td>Dinheiro devolvido ao comprador.</td><td>Se corresponde a uma devolução ou cancelamento que você conhece.</td></tr>
+<tr><td>Reclamação e retenção (<code>dispute</code>, <code>reserve…</code>)</td><td>Valor retido enquanto uma reclamação ou mediação é resolvida, e a liberação depois.</td><td>Se cada retenção teve a liberação correspondente quando o caso fechou.</td></tr>
+<tr><td>Saque (<code>payout</code>)</td><td>Transferência do saldo para a sua conta bancária.</td><td>Não é custo: é o seu dinheiro saindo do Mercado Pago.</td></tr>
+<tr><td>Outros débitos</td><td>Cobranças lançadas depois da venda, como ajustes e custos extras.</td><td>A descrição de cada uma e se você reconhece o motivo.</td></tr>
+</table>
+
+<h2>Exemplo com dados fictícios</h2>
+<p>Este é o resumo que o VendaClara Check monta com o relatório de exemplo, de uma loja inventada, em dois meses:</p>
+<table>
+<tr><th>Item</th><th class="r">Valor</th><th class="r">% do bruto</th></tr>
+<tr><td>Valor bruto dos pagamentos liberados</td><td class="r">R$ 1.643,40</td><td class="r">100%</td></tr>
+<tr><td>Tarifas de venda</td><td class="r">R$ 228,77</td><td class="r">13,9%</td></tr>
+<tr><td>Custos de envio</td><td class="r">R$ 245,80</td><td class="r">15,0%</td></tr>
+<tr><td>Reembolsos e devoluções</td><td class="r">R$ 213,46</td><td class="r">13,0%</td></tr>
+<tr><td>Retido (reclamações e reservas)</td><td class="r">R$ 86,26</td><td class="r">5,2%</td></tr>
+<tr><td>Cobranças posteriores</td><td class="r">R$ 14,45</td><td class="r">0,9%</td></tr>
+<tr><td><b>Saldo líquido das movimentações</b></td><td class="r"><b>R$ 885,66</b></td><td class="r"><b>53,9%</b></td></tr>
+</table>
+<p>Nesse exemplo, de cada R$ 100 brutos liberados ficaram cerca de R$ 54 antes do custo do produto, da embalagem e do imposto da sua empresa. Envio e reembolsos pesaram quase tanto quanto a tarifa. Em uma loja real, os percentuais dependem do preço, do peso e da categoria.</p>
+
+<h2>O que vale conferir</h2>
+<ul>
+<li><b>Tarifa fora do esperado:</b> percentual muito acima da faixa do seu tipo de anúncio (Clássico ou Premium) para aquela categoria.</li>
+<li><b>Envio alto para o produto:</b> custo de envio incompatível com o peso e o preço. Pode ser medida ou peso cadastrado errado no anúncio.</li>
+<li><b>Retenção sem liberação:</b> valor retido por reclamação que não voltou depois que o caso fechou.</li>
+<li><b>Débitos sem explicação:</b> cobranças posteriores cuja descrição você não reconhece.</li>
+</ul>
+<p>Um ponto a conferir não é uma cobrança indevida. Quase sempre há uma explicação (promoção, cupom, mudança de tabela, devolução). Se não houver, abra a venda no Mercado Livre e, se for o caso, fale com o atendimento.</p>
+
+<h3 style="font-size:18px;margin:16px 0 4px">O relatório mostra o meu lucro?</h3>
+<p>Não. Ele mostra o dinheiro liberado e o que o Mercado Livre e o Mercado Pago descontaram. Para chegar ao lucro, faltam o custo do produto, a embalagem, o imposto da sua empresa e a publicidade.</p>
+<h3 style="font-size:18px;margin:16px 0 4px">Por que o total não bate com as minhas vendas do mês?</h3>
+<p>Porque o relatório segue a data em que o dinheiro foi liberado, não a data da venda, e inclui reembolsos e retenções de vendas antigas.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O relatório de Liberações mostra o meu lucro?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Ele mostra o dinheiro liberado e o que foi descontado. Para chegar ao lucro, faltam o custo do produto, a embalagem, o imposto da empresa e a publicidade."}}, {"@type": "Question", "name": "Por que o total do relatório de Liberações não bate com as vendas do mês?", "acceptedAnswer": {"@type": "Answer", "text": "Porque o relatório segue a data em que o dinheiro foi liberado, não a data da venda, e inclui reembolsos e retenções de vendas antigas."}}]}</script>
+
+<div class="cta"><p style="margin-top:0"><b>Faça esse resumo com o seu relatório.</b> O VendaClara Check lê o arquivo no seu navegador, sem enviar nada a ninguém e sem cadastro. Está em fase experimental: confira os números no Mercado Pago.</p>
+<p style="margin-bottom:0"><a class="btn" href="check.html">Abrir o VendaClara Check</a></p></div>
+<p>Quer somar o custo do produto e ver o lucro de cada venda? Use a <a href="calculadora.html?origem=guia-liberacoes">calculadora grátis</a> ou <a href="calculadora.html?origem=guia-liberacoes#diagnostico">peça o diagnóstico assistido gratuito</a>.</p>
+<p class="nota" style="font-size:14px">O exemplo desta página usa dados fictícios. VendaClara não é afiliado ao Mercado Livre nem ao Mercado Pago. Guias: <a href="lucro-por-venda-mercado-livre.html">lucro por venda</a> · <a href="tarifas-e-frete-margem-mercado-livre.html">tarifas e frete</a> · <a href="vendas-com-prejuizo-mercado-livre.html">vendas com prejuízo</a> · <a href="promocao-desconto-sem-prejuizo-mercado-livre.html">desconto sem prejuízo</a> · <a href="roas-minimo-mercado-ads.html">ROAS mínimo</a></p>
+</div>
+<script>/* contagem agregada de visitas por página e origem: sem cookies, sem IP, sem dados pessoais */
+try{var o=(new URLSearchParams(location.search).get("origem")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,40);fetch("https://vendaclara-vendas.vendaclara.workers.dev/v?p=guia-liberacoes&o="+encodeURIComponent(o),{mode:"no-cors",keepalive:true});}catch(e){}</script>
+</body>
+</html>

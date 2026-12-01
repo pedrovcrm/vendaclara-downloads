@@ -1,0 +1,26 @@
+# VendaClara
+
+> Ferramentas para vendedores do Mercado Livre no Brasil entenderem quanto sobra de cada venda depois de tarifa, envio, imposto e custos. VendaClara não é afiliado ao Mercado Livre nem ao Mercado Pago.
+
+O que está disponível, com o status de cada coisa:
+
+- [Calculadora grátis](https://www.vendaclara.workers.dev/calculadora.html): sobra por venda, preço mínimo, preço para a margem desejada, simulador de promoção (desconto máximo sem prejuízo, parte bancada pelo Mercado Livre, vendas extras necessárias) e calculadora de ACOS/ROAS de equilíbrio para o Mercado Ads. Roda no navegador; a tarifa e o frete são informados pelo vendedor.
+- [VendaClara Check](https://www.vendaclara.workers.dev/check.html) (experimental, ainda não validado com relatórios reais): lê no navegador o relatório de Liberações do Mercado Pago em CSV e mostra valor bruto liberado, tarifas, envio, reembolsos, valores retidos e movimentações a conferir. O arquivo não é enviado a nenhum servidor. Não calcula lucro (o relatório não traz custos) e não aponta valores como recuperáveis.
+- [Demonstração com dados fictícios](https://www.vendaclara.workers.dev/demo.html): como o aplicativo VendaClara Intelligence organiza divergências de repasse, alertas de margem, publicidade, promoções e o acompanhamento de casos, usando uma loja inventada.
+- [Exemplo de diagnóstico](https://www.vendaclara.workers.dev/exemplo-diagnostico.html) com dados fictícios.
+- VendaClara Intelligence: aplicativo para Windows, em beta fechado e ainda sem venda aberta. Lê os dados pela integração oficial do Mercado Livre, sem alterar anúncios, preços ou estoque. [Lista do beta](https://www.vendaclara.workers.dev/prelancamento.html).
+
+## Guias
+
+- [Como calcular o lucro de uma venda no Mercado Livre](https://www.vendaclara.workers.dev/lucro-por-venda-mercado-livre.html)
+- [Tarifas e frete: impacto na margem](https://www.vendaclara.workers.dev/tarifas-e-frete-margem-mercado-livre.html)
+- [Vendas com prejuízo](https://www.vendaclara.workers.dev/vendas-com-prejuizo-mercado-livre.html)
+
+## Fontes e limites
+
+- Tarifas e custos de envio citados vêm da Central de Ajuda do Mercado Livre, com a data da consulta indicada em cada página. Confira sempre os valores do seu anúncio.
+- Os exemplos numéricos do site são hipotéticos e identificados como tal. Não há depoimentos nem resultados de clientes publicados.
+
+## Contato
+
+vendaclara4@gmail.com · [Instagram](https://www.instagram.com/vendaclara.app/) · [YouTube](https://www.youtube.com/channel/UC-REFEwIEN7qJQr--z5ZCLg) · [TikTok](https://www.tiktok.com/@vendaclara.app) · [Privacidade](https://www.vendaclara.workers.dev/privacidade.html)

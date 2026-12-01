@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://www.vendaclara.workers.dev/prelancamento.html">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VendaClara · lista de interessados</title>
-<meta name="description" content="Assistente de rentabilidade para vendedores do Mercado Livre. Entre na lista para o teste beta e o preço de lançamento.">
+<meta name="description" content="Assistente de rentabilidade para vendedores do Mercado Livre. Entre na lista de interessados e no Programa Vendedores Fundadores, com até 10 vagas para testar o aplicativo antes do lançamento.">
 <style>
 :root{--fg:#14171f;--fg2:#4a5160;--fg3:#6b7280;--line:#e3e6ec;--bg:#f6f7f9;--brand:#1a5cff;--brand2:#e8efff;--ok:#127a4a;--okbg:#e6f5ee;--warn:#9a5b00;--warnbg:#fff4e0}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:#fff;-webkit-font-smoothing:antialiased}
@@ -43,7 +43,10 @@ ul.nao li:before{content:"–";color:var(--fg3)}
 details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:650;font-size:17px}details p{color:var(--fg2);margin:10px 0 0}
 footer{padding:40px 0;border-top:1px solid var(--line);font-size:14px;color:var(--fg3)}footer .w{display:flex;gap:24px;flex-wrap:wrap}
 .selo{display:inline-flex;gap:8px;align-items:center;background:var(--okbg);color:var(--ok);font-weight:650;font-size:14px;border-radius:20px;padding:5px 12px;margin-bottom:18px}
-@media(max-width:860px){.hero h1{font-size:34px}.g3,.g2,.preco{grid-template-columns:1fr}nav.m{display:none}h2{font-size:27px}section{padding:52px 0}}
+.cl.x{background:var(--warnbg);color:var(--warn)}
+.card .lk{display:inline-block;margin-top:12px;font-weight:650;text-decoration:none}
+.g3.f .card{display:flex;flex-direction:column}.g3.f .card .lk{margin-top:auto;padding-top:12px}
+@media(max-width:860px){.hero h1{font-size:34px}.hero{padding:36px 0 28px}.hero p.l{font-size:17px;margin-bottom:22px}.selo{font-size:13px}.ctas .btn{width:100%;justify-content:center}header.top .btn.peq{padding:7px 11px;font-size:14px}.g3,.g2,.preco{grid-template-columns:1fr}nav.m{display:none}h2{font-size:27px}section{padding:52px 0}}
 </style>
 <style>
 .form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 16px 40px rgba(20,30,60,.08)}
@@ -65,15 +68,15 @@ footer{padding:40px 0;border-top:1px solid var(--line);font-size:14px;color:var(
 
 <div class="hero"><div class="w g2">
   <div>
-    <span class="selo">Em breve · teste beta com vagas limitadas</span>
+    <span class="selo">Programa Vendedores Fundadores · até 10 vagas</span>
     <h1>Saiba quanto sobra de verdade em cada venda no Mercado Livre.</h1>
     <p class="l">O VendaClara desconta comissão, frete, impostos, publicidade, devoluções e o custo do produto de cada pedido e mostra o lucro do mês, anúncio por anúncio. Ele separa o que é <b>medido</b> do que é <b>estimado</b>.</p>
     <p class="nota">Programa para Windows que só lê seus dados: não mexe nos seus anúncios. Pagamento único, sem mensalidade.</p>
-    <p class="nota" style="background:var(--brand2);border-radius:10px;padding:10px 12px"><b>Ferramentas grátis, sem cadastro:</b> <a href="calculadora.html?origem=lista">calculadora de lucro por venda</a> · <a href="img/conferir-5-pedidos-mercado-livre.xlsx" download onclick="try{fetch('https://vendaclara-vendas.vendaclara.workers.dev/v?p=planilha&amp;o=lista',{mode:'no-cors',keepalive:true})}catch(e){}">planilha "Confira 5 pedidos"</a></p>
+    <p class="nota" style="background:var(--brand2);border-radius:10px;padding:10px 12px"><b>Ferramentas grátis, sem cadastro:</b> <a href="check.html">VendaClara Check</a> · <a href="calculadora.html?origem=lista">calculadora de lucro, promoção e anúncios</a> · <a href="demo.html">demonstração</a> · <a href="img/conferir-5-pedidos-mercado-livre.xlsx" download onclick="try{fetch('https://vendaclara-vendas.vendaclara.workers.dev/v?p=planilha&amp;o=lista',{mode:'no-cors',keepalive:true})}catch(e){}">planilha "Confira 5 pedidos"</a></p>
   </div>
   <form class="form" id="lista" method="post" action="https://vendaclara-vendas.vendaclara.workers.dev/interesse">
     <h3 style="margin:0">Entre na lista</h3>
-    <p style="margin:6px 0 0;color:var(--fg2);font-size:15px">Avisamos quando abrir e convidamos para o beta quem marcar.</p>
+    <p style="margin:6px 0 0;color:var(--fg2);font-size:15px">Avisamos quando o aplicativo abrir. Quem marcar a opção abaixo concorre a uma das 10 vagas do <a href="#fundadores">Programa Vendedores Fundadores</a>.</p>
     <label for="nome">Nome (opcional)</label><input type="text" id="nome" name="nome" maxlength="80" autocomplete="name">
     <label for="email">E-mail</label><input type="email" id="email" name="email" required maxlength="250" autocomplete="email">
     <label for="perfil">Você…</label>
@@ -84,7 +87,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);font-size:14px;color:var(
     <div class="opcoes"><label><input type="checkbox" name="canal" value="mercadolivre"> Mercado Livre</label><label><input type="checkbox" name="canal" value="shopee"> Shopee</label>
       <label><input type="checkbox" name="canal" value="amazon"> Amazon</label><label><input type="checkbox" name="canal" value="magalu"> Magalu</label>
       <label><input type="checkbox" name="canal" value="tiktok"> TikTok Shop</label><label><input type="checkbox" name="canal" value="outros"> outros</label></div>
-    <label class="op"><input type="checkbox" name="beta" value="sim"> Quero participar do teste beta (vagas limitadas; 3 conversas curtas em 3 semanas)</label>
+    <label class="op"><input type="checkbox" name="beta" value="sim"> Quero participar do Programa Vendedores Fundadores (até 10 vagas; 3 conversas curtas em 3 semanas)</label>
     <div class="isca" aria-hidden="true"><label for="site">Não preencha</label><input type="text" id="site" name="site" tabindex="-1" autocomplete="off"></div>
     <input type="hidden" name="origem" id="origem" value="">
     <label class="op consent"><input type="checkbox" name="consentimento" value="sim" required> <span>Autorizo o VendaClara a guardar meu nome, e-mail e as respostas deste formulário para me avisar do lançamento e me convidar para o teste beta. Posso sair da lista a qualquer momento. <a href="privacidade.html">Privacidade</a></span></label>
@@ -106,13 +109,23 @@ footer{padding:40px 0;border-top:1px solid var(--line);font-size:14px;color:var(
 
 <section class="alt"><div class="w g2">
   <div>
-    <h2>Como funciona o beta</h2>
-    <ol class="passos">
-      <li>Você recebe o convite e instala no Windows. Conectar o Mercado Livre leva 2 cliques.</li>
-      <li>Usa 14 dias grátis com a sua própria loja, sem cartão.</li>
-      <li>Conversamos 3 vezes, por pouco tempo: no começo, no dia 7 e no fim. O que você disser decide o que muda.</li>
-      <li>No lançamento, quem participou recebe o preço de lançamento.</li>
-    </ol>
+    <h2 id="fundadores">Programa Vendedores Fundadores</h2>
+    <p style="color:var(--fg2)">Até 10 vendedores do Mercado Livre usam o VendaClara antes de todo mundo e ajudam a decidir o que ele precisa fazer bem.</p>
+    <h3 style="margin-top:18px">O que você recebe</h3>
+    <ul class="ok">
+      <li>Participação gratuita durante o período de testes, sem cartão</li>
+      <li>Acesso antecipado aos recursos liberados para teste</li>
+      <li>Um diagnóstico financeiro individual, só se você quiser e autorizar</li>
+      <li>Orientação durante o uso e espaço para sugerir melhorias</li>
+    </ul>
+    <h3 style="margin-top:18px">O que pedimos, se você quiser dar</h3>
+    <ul class="ok nao">
+      <li>3 conversas curtas em 3 semanas: o que funcionou, o que confundiu, o que faltou</li>
+      <li>Conferir se os cálculos batem com o que você vê no Mercado Livre</li>
+      <li>Contar quais problemas de dinheiro mais pesam na sua loja</li>
+    </ul>
+    <p class="nota">Não pedimos avaliação positiva, depoimento nem acesso à sua conta ou aos seus relatórios. Nada sobre a sua loja é publicado sem a sua autorização específica. Participar não dá desconto nem licença gratuita depois dos testes.</p>
+    <p class="nota"><b>Quem procuramos:</b> quem vende no Mercado Livre com regularidade (de preferência 10 vendas ou mais por mês), usa Windows 10 ou 11 e tem disponibilidade para as conversas. Se houver mais interessados que vagas, priorizamos perfis diferentes entre si (quem fabrica e quem revende, faixas de venda diferentes).</p>
   </div>
   <figure class="shot" style="margin:0"><img src="img/valor.jpg" alt="Relatório de valor do VendaClara separando perdas medidas e oportunidades estimadas" width="1600" height="1025">
     <figcaption>Relatório de valor: o que foi medido fica separado do que é estimado. Loja de demonstração.</figcaption></figure>
@@ -128,7 +141,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);font-size:14px;color:var(
   // quem chegou por um botão "participar do beta" já vem com a opção do beta marcada (pode desmarcar)
   try {
     var cb = document.querySelector('input[name="beta"]'), bt = document.querySelector('#lista button[type="submit"]');
-    function rotulo(){ bt.textContent = cb.checked ? "Quero participar do beta" : "Quero ser avisado"; }
+    function rotulo(){ bt.textContent = cb.checked ? "Quero participar do programa" : "Quero ser avisado"; }
     if (new URLSearchParams(location.search).get("beta") === "1") cb.checked = true;
     cb.addEventListener("change", rotulo); rotulo();
   } catch (e) {}

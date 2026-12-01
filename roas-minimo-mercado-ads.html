@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROAS mínimo: quanto os anúncios precisam vender para não dar prejuízo · VendaClara</title>
+<meta name="description" content="Como calcular o ROAS mínimo e o ACOS máximo dos anúncios no Mercado Livre para não ter prejuízo, com exemplo e calculadora grátis.">
+<link rel="canonical" href="https://www.vendaclara.workers.dev/roas-minimo-mercado-ads.html">
+<meta property="og:title" content="ROAS mínimo: quanto os anúncios precisam vender para não dar prejuízo"><meta property="og:description" content="Como calcular o ROAS mínimo e o ACOS máximo dos anúncios no Mercado Livre para não ter prejuízo, com exemplo e calculadora grátis."><meta property="og:type" content="article">
+<style>
+:root{--fg:#14171f;--fg2:#4a5160;--fg3:#6b7280;--line:#e3e6ec;--bg:#f6f7f9;--brand:#1a5cff;--brand2:#e8efff;--ok:#127a4a;--okbg:#e6f5ee;--warn:#9a5b00;--warnbg:#fff4e0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}img{max-width:100%;display:block}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+header.top .w{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:750;font-size:19px;color:var(--fg);text-decoration:none}
+.logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#1a5cff,#5aa2ff);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+nav.m{margin-left:auto;display:flex;gap:22px;font-size:15px}nav.m a{color:var(--fg2);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;font-weight:650;text-decoration:none;padding:13px 22px;border-radius:10px;font-size:16px;border:1px solid var(--brand)}
+.btn:hover{filter:brightness(1.07)}.btn.sec{background:#fff;color:var(--fg);border-color:#cfd4dd}.btn.peq{padding:8px 14px;font-size:14.5px}
+.hero{padding:72px 0 40px;background:linear-gradient(180deg,#f3f6ff 0%,#fff 100%)}
+.hero h1{font-size:48px;line-height:1.1;letter-spacing:-.025em;margin:0 0 18px;max-width:820px}
+.hero p.l{font-size:20px;color:var(--fg2);max-width:720px;margin:0 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.nota{font-size:14px;color:var(--fg3);margin-top:12px}
+.shot{margin:44px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(20,30,60,.12)}
+.shot figcaption,.cap{font-size:13.5px;color:var(--fg3);padding:10px 14px;background:#fafbfc;border-top:1px solid var(--line)}
+section{padding:72px 0}section.alt{background:var(--bg)}
+h2{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:0 0 14px}h3{font-size:19px;margin:0 0 6px}
+.sub{color:var(--fg2);font-size:18px;max-width:760px;margin:0 0 36px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.card p{margin:0;color:var(--fg2);font-size:16px}
+.num{font-size:13px;font-weight:700;color:var(--brand);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.cl{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;margin-bottom:10px}
+.cl.m{background:#e6f5ee;color:#0b5c37}.cl.e{background:#e8efff;color:#1747c2}.cl.h{background:#f1f2f5;color:#5b6272;border:1px dashed #c4c9d3}
+ul.ok{list-style:none;padding:0;margin:0}ul.ok li{padding:7px 0 7px 30px;position:relative;color:var(--fg2)}ul.ok li:before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:800}
+ul.nao li:before{content:"–";color:var(--fg3)}
+.preco{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
+.box{border:2px solid var(--brand);border-radius:16px;padding:32px;background:#fff}
+.valor{font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1}.valor small{font-size:18px;font-weight:600;color:var(--fg3);letter-spacing:0}
+.comp{border:1px solid var(--line);border-radius:16px;padding:28px;background:var(--bg)}
+.comp table{width:100%;border-collapse:collapse;font-size:15.5px}.comp td{padding:10px 0;border-bottom:1px solid var(--line)}.comp td:last-child{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:650;font-size:17px}details p{color:var(--fg2);margin:10px 0 0}
+footer{padding:40px 0;border-top:1px solid var(--line);font-size:14px;color:var(--fg3)}footer .w{display:flex;gap:24px;flex-wrap:wrap}
+.selo{display:inline-flex;gap:8px;align-items:center;background:var(--okbg);color:var(--ok);font-weight:650;font-size:14px;border-radius:20px;padding:5px 12px;margin-bottom:18px}
+.cl.x{background:var(--warnbg);color:var(--warn)}
+.card .lk{display:inline-block;margin-top:12px;font-weight:650;text-decoration:none}
+.g3.f .card{display:flex;flex-direction:column}.g3.f .card .lk{margin-top:auto;padding-top:12px}
+@media(max-width:860px){.hero h1{font-size:34px}.hero{padding:36px 0 28px}.hero p.l{font-size:17px;margin-bottom:22px}.selo{font-size:13px}.ctas .btn{width:100%;justify-content:center}header.top .btn.peq{padding:7px 11px;font-size:14px}.g3,.g2,.preco{grid-template-columns:1fr}nav.m{display:none}h2{font-size:27px}section{padding:52px 0}}
+</style>
+<style>
+.art{max-width:760px;margin:0 auto;padding:28px 20px 60px}.art h1{font-size:34px;line-height:1.2;margin:14px 0 10px}.art h2{font-size:23px;margin:32px 0 8px}
+.art p,.art li{color:var(--fg2);font-size:17px}.art table{width:100%;border-collapse:collapse;margin:12px 0;font-size:16px}.art td,.art th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}.art td.r,.art th.r{text-align:right;white-space:nowrap}
+.art .ex{background:var(--bg);border-radius:12px;padding:14px 16px;font-size:15.5px}.art .cta{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:30px 0;background:#fff}
+.art code{background:var(--bg);border-radius:5px;padding:1px 5px;font-size:15px}
+@media(max-width:600px){.art h1{font-size:27px}.art table{font-size:14.5px}}
+</style>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfwd95efmc");</script></head>
+<body>
+<div class="art">
+<p><a href="index.html">◆ VendaClara</a> · <a href="calculadora.html?origem=guia-roas">Calculadora grátis</a> · <a href="check.html">VendaClara Check</a></p>
+<h1>ROAS mínimo: quanto os anúncios precisam vender para não dar prejuízo</h1>
+<p class="nota" style="font-size:14px;margin:0">Atualizado em 27/11/2026</p>
+<div class="ex" style="border-left:4px solid var(--brand);margin:14px 0"><b>Resposta rápida:</b> o ROAS mínimo é 1 dividido pela sua margem antes dos anúncios. Se sobram 13,5% de cada venda, o ROAS mínimo é 7,4 (ACOS de 13,5%). Abaixo disso, a publicidade custa mais do que a venda deixa.</div>
+<h2>ROAS e ACOS em uma linha</h2>
+<p><b>ROAS</b> é quanto a campanha vendeu para cada R$ 1 investido. <b>ACOS</b> é o contrário: quanto do valor vendido foi gasto em anúncios. ROAS de 10 é o mesmo que ACOS de 10%.</p>
+<p>O ROAS que o painel mostra não diz se a campanha deu lucro. Isso depende de quanto sobra de cada venda <b>antes</b> do anúncio: tarifa, envio, imposto, custo do produto e embalagem já descontados.</p>
+<h2>Exemplo hipotético: produto de R$ 99,90</h2>
+<p>Custo R$ 50, embalagem R$ 2, tarifa de 14%, imposto de 6% e envio de R$ 14,45. Antes dos anúncios, sobram R$ 13,47 por venda, ou 13,5% do preço.</p>
+<table>
+<tr><th>Objetivo</th><th class="r">ACOS máximo</th><th class="r">ROAS mínimo</th></tr>
+<tr><td>Não ter prejuízo (equilíbrio)</td><td class="r">13,5%</td><td class="r">7,4</td></tr>
+<tr><td>Manter 5% de margem depois dos anúncios</td><td class="r">8,5%</td><td class="r">11,8</td></tr>
+</table>
+<p>Com ACOS de 8%, cada venda ainda deixa R$ 5,48. Com ACOS de 16%, a mesma venda passa a dar prejuízo de R$ 2,51, mesmo com o painel mostrando um ROAS de 6,25, que parece bom.</p>
+<h2>Quanto dá para investir</h2>
+<p>Se você espera vender R$ 2.000 com anúncios nesse produto, o limite para não ter prejuízo é de cerca de R$ 270 em publicidade, e para manter os 5% de margem, cerca de R$ 170.</p>
+<h2>Produtos baratos precisam de ROAS mais alto</h2>
+<p>Quanto menor a margem antes dos anúncios, maior o ROAS necessário. Produto que deixa 5% precisa de ROAS 20 só para empatar. Por isso, a conta é por produto: o ROAS médio da conta esconde os anúncios que dão prejuízo.</p>
+<div class="cta"><p style="margin-top:0"><b>Calcule o ROAS mínimo do seu produto.</b> A calculadora mostra o ACOS e o ROAS de equilíbrio, o ROAS para a sua margem, o limite de investimento e o resultado depois dos anúncios.</p>
+<p style="margin-bottom:0"><a class="btn" href="calculadora.html?origem=guia-roas#publicidade">Abrir a calculadora de ROAS e ACOS</a></p></div>
+<h3 style="font-size:18px;margin:16px 0 4px">Como calcular o ROAS mínimo?</h3>
+<p>Divida 1 pela margem antes dos anúncios. Se sobram 13,5% de cada venda, o ROAS mínimo é 1 ÷ 0,135 = 7,4, o mesmo que um ACOS de 13,5%.</p>
+<h3 style="font-size:18px;margin:16px 0 4px">Um ROAS alto garante lucro?</h3>
+<p>Não. Um ROAS de 6,25 dá prejuízo num produto que deixa 13,5% antes dos anúncios. O que decide é a margem do produto.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular o ROAS mínimo?", "acceptedAnswer": {"@type": "Answer", "text": "Divida 1 pela margem antes dos anúncios. Se sobram 13,5% de cada venda, o ROAS mínimo é 1 ÷ 0,135 = 7,4, o mesmo que um ACOS de 13,5%."}}, {"@type": "Question", "name": "Um ROAS alto garante lucro?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Um ROAS de 6,25 dá prejuízo num produto que deixa 13,5% antes dos anúncios. O que decide é a margem do produto."}}]}</script>
+<p class="nota" style="font-size:14px">Exemplo hipotético, conferido com a calculadora do VendaClara. Envio pela tabela oficial do Mercado Livre para produto novo enviado por Full, Coleta ou Agência (reputação verde, 0,5 a 1 kg, faixa de R$ 79 a R$ 99,99), consultada em 25/11/2026; Flex e algumas categorias têm regras próprias. Tarifas mudam com a categoria e o tipo de anúncio: confira os valores do seu anúncio. VendaClara não é afiliado ao Mercado Livre. Guias: <a href="relatorio-de-liberacoes-mercado-pago.html">relatório de Liberações</a> · <a href="lucro-por-venda-mercado-livre.html">lucro por venda</a> · <a href="vendas-com-prejuizo-mercado-livre.html">vendas com prejuízo</a></p>
+</div>
+<script>/* contagem agregada de visitas por página e origem: sem cookies, sem IP, sem dados pessoais */
+try{var o=(new URLSearchParams(location.search).get("origem")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,40);fetch("https://vendaclara-vendas.vendaclara.workers.dev/v?p=guia-roas&o="+encodeURIComponent(o),{mode:"no-cors",keepalive:true});}catch(e){}</script>
+</body>
+</html>

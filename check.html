@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'; manifest-src 'none'; media-src 'none'; font-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="vendaclara:sem-monitoramento" content="1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VendaClara Check · confira o relatório de Liberações no seu navegador</title>
+<meta name="description" content="Abra o relatório de Liberações do Mercado Pago no navegador e veja tarifas, envio, reembolsos e o que merece conferência. Grátis, sem cadastro e sem enviar o arquivo.">
+<link rel="canonical" href="https://www.vendaclara.workers.dev/check.html">
+<style>
+:root{--brand:#1a5cff;--brand2:#e8efff;--fg:#14171f;--fg2:#4a5160;--fg3:#7a8191;--line:#e3e6ec;--bg:#f5f6f8;--ok:#127a43;--okbg:#e7f6ee;--warn:#8a5a00;--warnbg:#fff4dc;--bad:#b42318;--badbg:#fdecea}
+*{box-sizing:border-box;min-width:0}html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:22px max(4vw,16px) 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.m{font-weight:800;color:var(--brand);text-decoration:none;font-size:18px}.m span{color:var(--fg)}
+.selo{font-size:13px;font-weight:650;color:var(--ok);background:var(--okbg);border-radius:999px;padding:5px 12px}
+h1{font-size:clamp(28px,4.4vw,40px);line-height:1.12;letter-spacing:-.02em;margin:26px 0 10px;text-wrap:balance}
+h2{font-size:20px;margin:30px 0 10px}
+.lead{font-size:18px;color:var(--fg2);max-width:46em;margin:0 0 18px}
+.c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:12px}
+.drop{border:2px dashed #b9c4dc;border-radius:14px;background:#fff;padding:26px 20px;text-align:center}
+.drop.sobre{border-color:var(--brand);background:var(--brand2)}
+.drop p{margin:6px 0;color:var(--fg2)}
+.bt{display:inline-block;border:0;border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-weight:650;padding:11px 18px;cursor:pointer}
+.bt.sec{background:#fff;color:var(--brand);border:1px solid #b9c4dc}.bt.perigo{background:#fff;color:var(--bad);border:1px solid #f0b8b2}
+.bt:focus-visible,input:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+label.op{display:inline-flex;gap:8px;align-items:center;font-size:15px;color:var(--fg2);margin-top:12px}
+.pv{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px;margin-top:14px}
+.pv div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--fg2)}
+.pv b{display:block;color:var(--fg);font-size:15px;margin-bottom:2px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:10px}
+.k div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.k span{display:block;font-size:13px;color:var(--fg2)}.k b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.k small{color:var(--fg3);font-size:12.5px}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.inv{border-left:4px solid var(--warn)}.rec{border-left:4px solid var(--fg3)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--fg3);font-weight:600}.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.s{overflow-x:auto}.aj{font-size:13px;color:var(--fg3)}
+.msg{border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}
+.msg.erro{background:var(--badbg);color:var(--bad)}.msg.aviso{background:var(--warnbg);color:var(--warn)}.msg.ok{background:var(--okbg);color:var(--ok)}
+.sint{background:#f1ecff;color:#5a32b8;font-weight:650;padding:8px 12px;border-radius:8px;margin-top:12px}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+.cta{background:var(--brand2);border-radius:16px;padding:20px 22px;margin-top:30px}.cta h2{margin:0 0 6px}.cta p{margin:0 0 12px;color:var(--fg2)}
+.cta a{color:var(--brand);font-weight:650}
+footer{font-size:13px;color:var(--fg3);margin-top:36px}
+[hidden]{display:none!important}
+@media (max-width:720px){.dois{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "VendaClara Check", "url": "https://www.vendaclara.workers.dev/check.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Qualquer navegador", "isAccessibleForFree": true, "inLanguage": "pt-BR", "description": "Ferramenta experimental e gratuita que lê no navegador o relatório de Liberações do Mercado Pago em CSV e mostra valor bruto liberado, tarifas, envio, reembolsos, valores retidos e movimentações a conferir. O arquivo não é enviado a nenhum servidor.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "publisher": {"@type": "Organization", "name": "VendaClara", "url": "https://www.vendaclara.workers.dev/"}, "featureList": ["Processamento local no navegador", "Sem cadastro", "Separação entre valores a investigar e valores recuperáveis", "Exportação do resumo em CSV"]}</script>
+</head>
+<body>
+<div class="w">
+<header><a class="m" href="index.html">◆ Venda<span>Clara</span> Check</a><span class="selo">Seu arquivo não sai do seu dispositivo</span></header>
+
+<div class="msg aviso" style="margin-top:18px"><b>Fase experimental.</b> O VendaClara Check segue o formato oficial do relatório de Liberações, mas ainda não foi validado com relatórios reais de vendedores. Confira os números no Mercado Pago antes de tomar qualquer decisão e, se puder, conte para a gente se funcionou (no fim da página).</div>
+<h1>O que o Mercado Pago liberou, e quanto ficou com você?</h1>
+<p class="lead">Abra o relatório de <b>Liberações</b> do Mercado Pago aqui e veja, em segundos, o valor bruto, o líquido, as tarifas, o envio, os reembolsos e o que merece conferência. A análise roda inteira no seu navegador: nada é enviado para o VendaClara nem para ninguém.</p>
+
+<div class="pv">
+  <div><b>Sem enviar arquivos</b>A conta é feita nesta página, no seu navegador. A página é bloqueada para qualquer conexão de rede.</div>
+  <div><b>Sem senha nem cadastro</b>Não pedimos senha, token, código nem acesso à sua conta.</div>
+  <div><b>Nada fica guardado</b>Ao fechar ou apagar, os dados somem. Nada é salvo no navegador.</div>
+</div>
+
+<h2>1. Abra o relatório</h2>
+<div class="drop" id="drop" data-clarity-mask="true">
+  <p><b>Arraste o arquivo CSV aqui</b> ou escolha no computador. Pode abrir vários meses de uma vez.</p>
+  <p class="aj">Formato aceito: relatório de Liberações do Mercado Pago em CSV (colunas como DATE, ORDER_ID, DESCRIPTION, NET_CREDIT_AMOUNT, GROSS_AMOUNT, MP_FEE_AMOUNT, SHIPPING_FEE_AMOUNT). Até 10 arquivos de 20 MB cada, 60 MB no total.</p>
+  <div class="acoes">
+    <label class="bt" for="arquivo">Escolher arquivo CSV</label>
+    <input type="file" id="arquivo" accept=".csv,text/csv" multiple hidden>
+    <button class="bt sec" id="exemplo" type="button">Testar com um exemplo fictício</button>
+  </div>
+  <details class="aj"><summary><b>Como baixar o relatório de Liberações</b></summary><ol><li>Entre na sua conta do Mercado Pago pelo computador.</li><li>Abra <b>Relatórios e faturamento</b> e depois <b>Relatórios de pagamentos e extratos de conta</b>.</li><li>Escolha o relatório de <b>Liberações</b>, selecione o período (até 60 dias por relatório) e gere o arquivo.</li><li>Baixe em <b>CSV</b> e abra aqui. Os nomes dos menus podem mudar; em caso de dúvida, veja a <a href="https://www.mercadopago.com.br/developers/pt/docs/reports/released-money/generate" rel="noopener">documentação do Mercado Pago</a>. <a href="relatorio-de-liberacoes-mercado-pago.html">Como ler o relatório</a>.</li></ol></details>
+  <p class="aj">Ainda não tem o arquivo? Teste com o exemplo fictício ou use a <a href="calculadora.html">calculadora grátis</a> para fazer a conta de um produto.</p>
+  <label class="op"><input type="checkbox" id="ocultar"> Ocultar os números de venda (útil para tirar print)</label>
+</div>
+<div id="mensagens" aria-live="polite"></div>
+
+<section id="resultado" hidden data-clarity-mask="true">
+  <div id="sintetico" class="sint" hidden>EXEMPLO COM DADOS FICTÍCIOS · nenhum número abaixo é de um vendedor real</div>
+  <h2>2. Para onde foi o dinheiro liberado</h2>
+  <p class="aj" id="periodo"></p>
+  <p class="aj">Atenção: o relatório de Liberações mostra o dinheiro <b>liberado</b> entre as datas do relatório. Isso não é o faturamento do período: uma venda feita em outubro pode ser liberada em novembro, e um reembolso de hoje pode ser de uma venda antiga.</p>
+  <div class="k" id="kpis"></div>
+
+  <h2>Cobertura da análise</h2>
+  <div class="c" id="cobertura"></div>
+  <div id="insuficientes"></div>
+
+  <h2>3. O que merece conferência</h2>
+  <div class="dois">
+    <div class="c inv"><b>Valores a investigar</b><div class="k" style="margin-top:8px"><div><span>Soma dos pontos a conferir</span><b id="investigar"></b><small>não é dinheiro a receber</small></div></div>
+      <p class="aj">Diferenças em relação às faixas oficiais e cobranças posteriores. Podem ter explicação legítima: confira cada uma no detalhe da venda.</p></div>
+    <div class="c rec"><b>Valores recuperáveis</b><p id="recuperavel"></p></div>
+  </div>
+  <div class="c s"><table><thead><tr><th>Venda</th><th>O que chamou atenção</th><th class="n">Valor em questão</th></tr></thead><tbody id="divergencias"></tbody></table>
+    <p class="aj">Critérios: tarifa acima da faixa percentual oficial (10% a 19%); envio acima do maior valor da tabela oficial até 10 kg; reembolso maior que o líquido da venda; cobrança posterior. Nenhum deles significa cobrança indevida.</p></div>
+
+  <h2>Vendas com envio pesado (20% ou mais do valor)</h2>
+  <div class="c s"><table><thead><tr><th>Venda</th><th class="n">Valor</th><th class="n">Envio</th><th class="n">% do valor</th></tr></thead><tbody id="logisticos"></tbody></table></div>
+
+  <h2>Lucro</h2>
+  <div class="c"><p><b>Não calculado.</b> O relatório de Liberações não traz o custo do produto, o imposto da sua empresa, a embalagem nem a publicidade. Sem esses custos, mostrar "lucro" seria inventar. O líquido acima é o que o Mercado Pago liberou, não o que sobrou para você.</p></div>
+
+  <h2>Orientações</h2>
+  <div class="c"><ul id="orientacoes"></ul></div>
+
+  <h2>Vendas do relatório</h2>
+  <div class="c s"><table><thead><tr><th>Venda</th><th>Data</th><th class="n">Bruto</th><th class="n">Tarifa</th><th class="n">Envio</th><th class="n">Reembolsos</th><th class="n">Líquido</th></tr></thead><tbody id="vendas"></tbody></table>
+    <p class="aj" id="vendas-nota"></p></div>
+
+  <h2>Limitações</h2>
+  <div class="c"><ul id="limitacoes"></ul></div>
+
+  <div class="acoes" style="justify-content:flex-start;margin-top:18px">
+    <button class="bt sec" id="baixar" type="button">Baixar resumo (CSV)</button>
+    <button class="bt perigo" id="apagar" type="button">Apagar os dados desta página</button>
+  </div>
+</section>
+
+<section id="feedback">
+  <h2>Funcionou com o seu relatório?</h2>
+  <div class="c"><p>A ferramenta é experimental e o seu retorno ajuda a corrigir o que falhar. Escolha uma opção: abre o seu e-mail com uma mensagem pronta, que só é enviada se você quiser. <b>Nenhum número nem trecho do relatório é incluído.</b></p>
+    <div class="acoes" style="justify-content:flex-start">
+      <a class="bt sec" id="fb-ok" href="#">Importou e os números fazem sentido</a>
+      <a class="bt sec" id="fb-diverge" href="#">Importou, mas algo não bateu</a>
+      <a class="bt sec" id="fb-erro" href="#">Não consegui importar</a>
+    </div>
+    <p class="aj">Por favor, não cole valores, números de venda nem o arquivo na mensagem.</p></div>
+
+</section>
+
+
+<div class="cta">
+  <h2>Quer a conta completa, com custo do produto, imposto e publicidade?</h2>
+  <p>O VendaClara Intelligence junta estes números com os seus custos para mostrar o que sobra de cada venda e de cada produto. Enquanto isso, você pode pedir um <b>diagnóstico financeiro assistido gratuito</b>, sem senha e sem acesso à sua conta.</p>
+  <p><a href="calculadora.html#diagnostico">Como funciona o diagnóstico gratuito</a> · <a href="calculadora.html">Calculadora grátis</a> · <a href="demo.html">Demonstração do aplicativo (dados fictícios)</a> · <a href="prelancamento.html?origem=check">Lista de interessados no aplicativo completo</a></p>
+</div>
+
+<footer>
+  <p>VendaClara Check (protótipo). Análise educativa a partir de um relatório que você mesmo baixou; não é consultoria contábil e não substitui a conferência no Mercado Livre e no Mercado Pago. Os valores vêm do seu arquivo; percentuais e alertas são cálculos do VendaClara, não valores oficiais. VendaClara não é afiliado ao Mercado Livre nem ao Mercado Pago. <a href="privacidade.html">Privacidade</a></p>
+</footer>
+</div>
+<script src="check-motor.js"></script>
+<script src="check-exemplo.js"></script>
+<script src="check-app.js"></script>
+</body>
+</html>
