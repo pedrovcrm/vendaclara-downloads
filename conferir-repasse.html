@@ -71,6 +71,9 @@ footer{padding:40px 0;border-top:1px solid var(--line);font-size:14px;color:var(
 .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .btn.sec{background:#fff;color:var(--brand);border:1px solid var(--brand)}
 button.lk{background:none;border:0;color:var(--brand);font:inherit;font-size:14.5px;padding:0;cursor:pointer;text-decoration:underline}
+.modos{display:flex;gap:8px;margin:22px 0 0;flex-wrap:wrap}.modos button{font:inherit;font-weight:600;font-size:15px;padding:9px 16px;border-radius:999px;border:1px solid var(--brand);background:#fff;color:var(--brand);cursor:pointer}.modos button[aria-pressed=true]{background:var(--brand);color:#fff}
+.calc[hidden]{display:none}
+.linha.sep{border-top:1px dashed var(--line);margin-top:6px;padding-top:10px}.ped{font-size:13.5px;color:var(--fg3)}
 h1.t{font-size:38px;line-height:1.15;letter-spacing:-.02em;margin:36px 0 10px}
 p.sub{color:var(--fg2);font-size:18px;max-width:760px;margin:0}
 .faq{max-width:760px;margin:0 0 48px}
@@ -87,8 +90,9 @@ p.sub{color:var(--fg2);font-size:18px;max-width:760px;margin:0}
 <main class="w">
   <h1 class="t">Conferir repasse do Mercado Livre: o valor recebido bate com a venda?</h1>
   <p class="sub">Digite os valores de uma venda e o que caiu na sua conta. A página mostra o repasse calculado, a diferença e o que conferir. A conta é feita no seu navegador; nada do que você digita é enviado. Grátis e sem cadastro.</p>
+  <div class="modos" role="group" aria-label="Tipo de conferência"><button type="button" id="m-venda" aria-pressed="true">Venda normal</button><button type="button" id="m-dev" aria-pressed="false">Venda devolvida</button></div>
 
-  <div class="calc">
+  <div class="calc" id="p-venda">
     <div class="cx">
       <h2>Valores da venda</h2>
       <p class="nota" style="margin:0 0 6px;font-size:14px">Preencha todos os campos. Se não houve um desconto, digite 0: campo vazio não é tratado como zero.</p>
@@ -120,11 +124,46 @@ p.sub{color:var(--fg2);font-size:18px;max-width:760px;margin:0}
     </div>
   </div>
 
+  <div class="calc" id="p-dev" hidden>
+    <div class="cx">
+      <h2>Lançamentos da venda devolvida</h2>
+      <p class="nota" style="margin:0 0 6px;font-size:14px">Copie os valores do detalhe da venda no Mercado Pago (relatório de Liberações ou Atividade). Digite só o que está lançado, sem sinal de menos. Se não houve, digite 0: campo vazio não é tratado como zero. A página não presume estornos nem quem paga o frete.</p>
+      <div class="campo"><label for="d-repasse">Repasse original<small>o líquido que a venda liberou (ou ia liberar) antes da devolução</small></label><div class="in"><span>R$</span><input id="d-repasse" inputmode="decimal" autocomplete="off"></div></div>
+      <div class="campo"><label for="d-debito">Valor debitado na devolução<small>débito ou reembolso ao comprador lançado contra você</small></label><div class="in"><span>R$</span><input id="d-debito" inputmode="decimal" autocomplete="off"></div></div>
+      <div class="campo"><label for="d-restituicao">Restituições lançadas<small>estornos que já aparecem a seu favor (tarifa, envio etc.); se nenhum, 0</small></label><div class="in"><span>R$</span><input id="d-restituicao" inputmode="decimal" autocomplete="off"></div></div>
+      <div class="campo"><label for="d-frete">Frete de devolução cobrado de você<small>só se aparece lançado; se não, 0</small></label><div class="in"><span>R$</span><input id="d-frete" inputmode="decimal" autocomplete="off"></div></div>
+      <div class="campo"><label for="d-venda">Valor da venda <span class="ped">(opcional)</span><small>para comparar com o débito</small></label><div class="in"><span>R$</span><input id="d-venda" inputmode="decimal" autocomplete="off"></div></div>
+      <div class="campo"><label for="d-pendente">Valores pendentes <span class="ped">(opcional)</span><small>ainda não lançados ou em análise: positivo se a receber, negativo se a debitar</small></label><div class="in"><span>R$</span><input id="d-pendente" inputmode="decimal" autocomplete="off"></div></div>
+      <div class="campo"><label for="d-custo">Custo do produto perdido <span class="ped">(opcional)</span><small>se o produto não voltou ou não pode ser revendido</small></label><div class="in"><span>R$</span><input id="d-custo" inputmode="decimal" autocomplete="off"></div></div>
+      <div class="acoes"><button class="lk" id="d-exemplo" type="button">Preencher com um exemplo fictício</button><button class="lk" id="d-limpar" type="button">Limpar</button></div>
+    </div>
+
+    <div class="cx res" aria-live="polite">
+      <h2>Resultado</h2>
+      <div class="linha"><span>Repasse original</span><b id="rd-repasse">—</b></div>
+      <div class="linha"><span>Débito da devolução</span><b id="rd-debito">—</b></div>
+      <div class="linha"><span>Restituições</span><b id="rd-restituicao">—</b></div>
+      <div class="linha"><span>Frete de devolução</span><b id="rd-frete">—</b></div>
+      <div class="linha tot"><span>Efeito financeiro direto</span><b id="rd-direto">—</b></div>
+      <div class="linha sep"><span>Pendentes (não somados acima)</span><b id="rd-pendente">não informado</b></div>
+      <div class="linha"><span>Efeito se os pendentes forem lançados</span><b id="rd-compend">—</b></div>
+      <div class="linha sep"><span>Custo do produto perdido</span><b id="rd-custo">não informado</b></div>
+      <div class="linha"><span>Perda econômica estimada</span><b id="rd-perda">—</b></div>
+      <div class="st ins" id="d-st"><b>Dados insuficientes</b>Preencha os lançamentos para ver o efeito.</div>
+      <div class="guia" id="d-guia"></div>
+      <div class="acoes">
+        <a class="btn" href="devolucao-mercado-livre-o-que-conferir.html?origem=conferir">Guia: o que conferir numa devolução</a>
+        <a class="btn sec" href="mailto:vendaclara4@gmail.com?subject=Confer%C3%AAncia%20gratuita%20de%20uma%20devolu%C3%A7%C3%A3o">Pedir conferência gratuita</a>
+      </div>
+    </div>
+  </div>
+
   <section class="faq">
     <h2>Perguntas frequentes</h2>
     <h3>Por que recebi menos do que vendi no Mercado Livre?</h3><p>Do valor da venda saem a tarifa (porcentagem do anúncio e, em alguns itens, um valor fixo), o custo de envio quando é você quem paga e descontos que você bancou. Se ainda assim o valor recebido for menor, as causas mais comuns são reembolso total ou parcial, frete de devolução, cobrança lançada depois e valor que ainda não foi liberado.</p>
     <h3>O resultado "conciliado" quer dizer que a tarifa está certa?</h3><p>Não. Quer dizer apenas que a conta fecha com os valores que você digitou. Para saber se a tarifa e o envio cobrados estão corretos, compare a porcentagem com a do seu anúncio e o envio com a tabela oficial de custos de envio do Mercado Livre.</p>
     <h3>Uma diferença quer dizer cobrança indevida?</h3><p>Não necessariamente. Diferença é algo a investigar: pode ter explicação (devolução, reembolso, campanha, valor ainda retido). Só o detalhe da venda no Mercado Livre ou no Mercado Pago confirma o que aconteceu.</p>
+    <h3>Como conferir uma venda devolvida?</h3><p>Escolha "Venda devolvida" e digite o que já está lançado: o repasse original, o débito da devolução, as restituições e o frete de devolução, se houver. A página mostra o efeito financeiro direto (o que a venda deixou na sua conta), separa valores pendentes e, se você informar, o custo do produto perdido, que é uma perda econômica e não um lançamento do Mercado Pago. Ela não presume estornos nem quem paga o frete: isso depende do motivo da devolução e está no detalhe da venda.</p>
     <h3>Onde encontro esses valores?</h3><p>No relatório de Liberações do Mercado Pago (Relatórios e faturamento → Relatórios de pagamentos e extratos de conta → Liberações), cada venda aparece com o valor bruto e, separados, tarifa, envio, reembolsos e o líquido. Veja o <a href="relatorio-de-liberacoes-mercado-pago.html">guia do relatório de Liberações</a>.</p>
   </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Por que recebi menos do que vendi no Mercado Livre?", "acceptedAnswer": {"@type": "Answer", "text": "Do valor da venda saem a tarifa (porcentagem do anúncio e, em alguns itens, um valor fixo), o custo de envio quando é você quem paga e descontos que você bancou. Se ainda assim o valor recebido for menor, as causas mais comuns são reembolso total ou parcial, frete de devolução, cobrança lançada depois e valor que ainda não foi liberado."}}, {"@type": "Question", "name": "O resultado conciliado quer dizer que a tarifa está certa?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Quer dizer apenas que a conta fecha com os valores digitados. Para saber se a tarifa e o envio cobrados estão corretos, compare a porcentagem com a do seu anúncio e o envio com a tabela oficial de custos de envio do Mercado Livre."}}, {"@type": "Question", "name": "Uma diferença quer dizer cobrança indevida?", "acceptedAnswer": {"@type": "Answer", "text": "Não necessariamente. Diferença é algo a investigar: pode ter explicação, como devolução, reembolso, campanha ou valor ainda retido. Só o detalhe da venda no Mercado Livre ou no Mercado Pago confirma o que aconteceu."}}]}</script>
@@ -170,6 +209,27 @@ p.sub{color:var(--fg2);font-size:18px;max-width:760px;margin:0}
   el("exemplo").addEventListener("click",function(){var v={venda:"89,90",tarifa:"14",fixa:"0",envio:"16,85",outros:"0",recebido:"45,46"};ids.forEach(function(i){el(i).value=v[i];});calc();});
   el("limpar").addEventListener("click",function(){ids.forEach(function(i){el(i).value="";});calc();});
   calc();
+  var D={repasse:"d-repasse",debito:"d-debito",restituicao:"d-restituicao",freteDevolucao:"d-frete",venda:"d-venda",pendente:"d-pendente",custoProduto:"d-custo"};
+  var textos={"debito-maior-que-venda":"O débito informado é maior que o valor da venda: confira se há mais de um lançamento ou outro pedido no mesmo débito.","sem-debito":"Nenhum débito informado: se a devolução foi negada ou cancelada, a venda pode ter seguido normal. Confira o estado da devolução.","sem-restituicao":"Nenhuma restituição informada como lançada: confira no detalhe se tarifa e envio aparecem estornados ou ainda pendentes. A página não presume estornos.","frete-devolucao":"Há frete de devolução cobrado: quem paga depende do motivo da devolução. Confira o motivo e o lançamento no detalhe da venda.","pendente":"Há valores pendentes: o efeito final pode mudar quando forem lançados.","saida-de-dinheiro":"Com o que já foi lançado, a venda terminou com saída de dinheiro da sua conta."};
+  function dl(i){var t=el(D[i]).value.trim();return t===""?null:C.numero(t.replace(/^\s*-\s*/,"-"));}
+  function dcalc(){
+    var e={};Object.keys(D).forEach(function(k){e[k]=dl(k);});
+    var brl=C.brl, r=C.conferirDevolucao(e), st=el("d-st"), g=el("d-guia");
+    function m(v){return v===null?"—":brl(v);}
+    set("rd-repasse",m(e.repasse));set("rd-debito",e.debito===null?"—":brl(-e.debito));set("rd-restituicao",m(e.restituicao));set("rd-frete",e.freteDevolucao===null?"—":brl(-e.freteDevolucao));
+    set("rd-pendente",e.pendente===null?"não informado":brl(e.pendente));set("rd-custo",e.custoProduto===null?"não informado":brl(-e.custoProduto));
+    if(r.status==="insuficiente"){set("rd-direto","—");set("rd-compend","—");set("rd-perda","—");st.className="st ins";st.innerHTML="<b>Dados insuficientes</b>Falta: "+r.falta.join(", ")+".";g.innerHTML="";return;}
+    set("rd-direto",brl(r.efeitoDireto));set("rd-compend",r.efeitoComPendentes===null?"—":brl(r.efeitoComPendentes));set("rd-perda",r.perdaEconomica===null?"—":brl(r.perdaEconomica));
+    st.className=r.efeitoDireto<0?"st dif":"st ok";
+    st.innerHTML="<b>Efeito financeiro direto: "+brl(r.efeitoDireto)+"</b>É o que esta venda deixou na sua conta com os lançamentos informados."+(r.perdaEconomica!==null?" Somando o custo do produto perdido, a perda econômica estimada é "+brl(r.perdaEconomica)+".":"");
+    g.innerHTML=r.pontos.length?"<h3>O que conferir</h3>"+lista(r.pontos.map(function(p){return textos[p];}))+"<p class=\"nota\" style=\"font-size:14px\">Isso não quer dizer cobrança indevida: só o detalhe da venda e da devolução no Mercado Livre confirma o que aconteceu.</p>":"<p class=\"nota\" style=\"font-size:14px\">A conta não confirma que os lançamentos estão corretos; confira o motivo da devolução e o detalhe da venda.</p>";
+  }
+  Object.keys(D).forEach(function(k){el(D[k]).addEventListener("input",dcalc);});
+  el("d-exemplo").addEventListener("click",function(){var v={repasse:"60,46",debito:"89,90",restituicao:"12,59",freteDevolucao:"0",venda:"89,90",pendente:"16,85",custoProduto:"40"};Object.keys(D).forEach(function(k){el(D[k]).value=v[k];});dcalc();});
+  el("d-limpar").addEventListener("click",function(){Object.keys(D).forEach(function(k){el(D[k]).value="";});dcalc();});
+  function modo(dev){el("p-dev").hidden=!dev;el("p-venda").hidden=dev;el("m-dev").setAttribute("aria-pressed",dev);el("m-venda").setAttribute("aria-pressed",!dev);}
+  el("m-venda").addEventListener("click",function(){modo(false);});el("m-dev").addEventListener("click",function(){modo(true);});
+  modo(new URLSearchParams(location.search).get("modo")==="devolucao");dcalc();
 })();
 </script>
 <script>/* contagem agregada de visitas por página e origem: sem cookies, sem IP, sem dados pessoais; ao abrir a página, nunca com os valores digitados */

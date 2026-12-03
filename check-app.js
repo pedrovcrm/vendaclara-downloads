@@ -92,7 +92,14 @@
     if (!r.divergencias.length) linha(dv, [["Nenhum ponto a conferir pelos critérios usados.", ""], ["", ""], ["", ""]]);
     r.divergencias.forEach(function (d) {
       var tr = el("tr"); tr.appendChild(el("td", d.venda));
-      var td = el("td", d.o_que); td.appendChild(el("div", "Possíveis explicações: " + d.explicacoes, "aj")); tr.appendChild(td);
+      var td = el("td", d.o_que); td.appendChild(el("div", "Possíveis explicações: " + d.explicacoes, "aj"));
+      if (d.venda !== "sem número de venda") {
+        var b = el("button", r.anonimizado ? "Resumo para o suporte (desmarque \"Ocultar os números de venda\")" : "Resumo para o suporte", "lk");
+        b.type = "button"; b.disabled = !!r.anonimizado;
+        b.addEventListener("click", function () { abrirSuporte(d.venda); });
+        td.appendChild(b);
+      }
+      tr.appendChild(td);
       tr.appendChild(el("td", d.valor === null ? "—" : C.brl(d.valor), "n")); dv.appendChild(tr);
     });
     var lg = $("logisticos"); limpar(lg);
@@ -124,11 +131,20 @@
     setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 0);
   }
 
+  function abrirSuporte(venda) {
+    var t = estado.resultado && C.resumoSuporte(estado.resultado, venda);
+    if (!t) return;
+    $("suporte-texto").value = t; $("suporte-msg").textContent = ""; $("suporte").hidden = false;
+    $("suporte").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  function fecharSuporte() { $("suporte-texto").value = ""; $("suporte-msg").textContent = ""; $("suporte").hidden = true; }
+
   function apagar(silencioso) {
     estado.arquivos = null; estado.resultado = null; estado.sintetico = false;
     $("arquivo").value = "";
     ["kpis", "cobertura", "insuficientes", "divergencias", "logisticos", "orientacoes", "vendas", "limitacoes", "mensagens"].forEach(function (id) { limpar($(id)); });
     ["periodo", "investigar", "recuperavel", "vendas-nota"].forEach(function (id) { $(id).textContent = ""; });
+    fecharSuporte();
     $("resultado").hidden = true;
     if (silencioso !== true) msg("Dados apagados desta página. Nada foi enviado nem guardado.", "ok");
   }
@@ -151,9 +167,16 @@
     processar(globalThis.VendaClaraCheckExemplo.map(function (x) { return { nome: x.nome, tamanho: x.texto.length, conteudo: x.texto }; }), true);
   });
   $("ocultar").addEventListener("change", async function () {
-    if (estado.arquivos) { estado.resultado = await C.resumir(estado.arquivos, $("ocultar").checked); mostrar(estado.resultado); }
+    fecharSuporte(); if (estado.arquivos) { estado.resultado = await C.resumir(estado.arquivos, $("ocultar").checked); mostrar(estado.resultado); }
   });
   $("baixar").addEventListener("click", baixar);
+  $("suporte-fechar").addEventListener("click", fecharSuporte);
+  $("suporte-copiar").addEventListener("click", function () {
+    var ta = $("suporte-texto"), m = $("suporte-msg");
+    function feito() { m.textContent = "Copiado. Revise antes de enviar."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(feito, function () { ta.select(); m.textContent = "Selecione e copie com Ctrl+C."; });
+    else { ta.select(); m.textContent = "Selecione e copie com Ctrl+C."; }
+  });
   // feedback voluntário: só o tipo de resultado e o que o vendedor quiser escrever. Nenhum dado do arquivo.
   var FEEDBACK = { "fb-ok": "Importou e os números fazem sentido", "fb-diverge": "Importou, mas algo não bateu", "fb-erro": "Não consegui importar" };
   Object.keys(FEEDBACK).forEach(function (id) {

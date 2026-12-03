@@ -355,6 +355,39 @@
     return '"' + s.replace(/"/g, '""') + '"';
   }
 
+
+  /* Resumo neutro para o atendimento do Mercado Livre, de UMA venda marcada para conferir. Usa só o que está no relatório:
+     lançamentos da venda e os pontos que o Check marcou. Não calcula valor "esperado", não chama nada de indevido
+     e não promete recuperação. Texto gerado no navegador, para o vendedor revisar e copiar; nada é enviado. */
+  function resumoSuporte(r, venda) {
+    if (!r || r.anonimizado) return null;
+    var pontos = r.divergencias.filter(function (d) { return d.venda === venda; });
+    if (!pontos.length || venda === "sem número de venda") return null;
+    var v = r.vendas.filter(function (x) { return x.venda === venda; })[0], t = [];
+    var data = v && v.data && /^\d{4}-\d{2}-\d{2}$/.test(v.data) ? v.data.split("-").reverse().join("/") : null;
+    t.push("Olá. Gostaria de entender os lançamentos da venda nº " + venda + (data ? ", de " + data : "") + ".");
+    t.push("");
+    if (v) {
+      t.push("Lançamentos que constam no meu relatório de Liberações do Mercado Pago:");
+      [["bruto", "Valor bruto da venda", true], ["tarifa", "Tarifa de venda", true], ["envio", "Custo de envio", true],
+       ["parcelamento", "Custo de parcelamento", false], ["cupom", "Cupom", false], ["impostos_ml", "Impostos", false],
+       ["reembolsos", "Reembolsos", false], ["retido", "Valor retido", false], ["posteriores", "Cobranças posteriores", false],
+       ["liquido", "Líquido", true]].forEach(function (c) {
+        if (c[2] || Math.abs(v[c[0]]) > 0.004) t.push("- " + c[1] + ": " + brl(v[c[0]]));
+      });
+    } else {
+      t.push("A venda original não está no período do relatório que analisei; constam apenas lançamentos posteriores.");
+    }
+    t.push("");
+    t.push("O que gostaria de esclarecer:");
+    pontos.forEach(function (d) { t.push("- " + d.o_que.charAt(0).toUpperCase() + d.o_que.slice(1) + "."); });
+    t.push("");
+    t.push("Peço, por favor, o detalhamento desses lançamentos e o motivo de cada um. Se algum deles precisar de revisão, gostaria de saber como solicitar.");
+    t.push("");
+    t.push("Obrigado.");
+    return t.join("\n");
+  }
+
   raiz.VendaClaraCheck = { num: num, dataISO: dataISO, lerCSV: lerCSV, juntarLiberacoes: juntarLiberacoes, validar: validar,
-    categoria: categoria, resumir: resumir, brl: brl, arred: arred, celulaSegura: celulaSegura };
+    categoria: categoria, resumir: resumir, brl: brl, arred: arred, celulaSegura: celulaSegura, resumoSuporte: resumoSuporte };
 })(typeof globalThis !== "undefined" ? globalThis : this);

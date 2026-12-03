@@ -39,6 +39,7 @@ label.op{display:inline-flex;gap:8px;align-items:center;font-size:15px;color:var
 .inv{border-left:4px solid var(--warn)}.rec{border-left:4px solid var(--fg3)}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:12.5px;color:var(--fg3);font-weight:600}.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#suporte textarea{width:100%;font:14px/1.5 ui-monospace,Consolas,monospace;border:1px solid #cfd4dd;border-radius:10px;padding:10px;margin-top:8px;resize:vertical}button.lk{background:none;border:0;padding:0;margin-top:6px;color:var(--brand);font:inherit;font-size:13.5px;text-decoration:underline;cursor:pointer}
 .s{overflow-x:auto}.aj{font-size:13px;color:var(--fg3)}
 .msg{border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}
 .msg.erro{background:var(--badbg);color:var(--bad)}.msg.aviso{background:var(--warnbg);color:var(--warn)}.msg.ok{background:var(--okbg);color:var(--ok)}
@@ -100,6 +101,12 @@ footer{font-size:13px;color:var(--fg3);margin-top:36px}
   </div>
   <div class="c s"><table><thead><tr><th>Venda</th><th>O que chamou atenção</th><th class="n">Valor em questão</th></tr></thead><tbody id="divergencias"></tbody></table>
     <p class="aj">Critérios: tarifa acima da faixa percentual oficial (10% a 19%); envio acima do maior valor da tabela oficial até 10 kg; reembolso maior que o líquido da venda; cobrança posterior. Nenhum deles significa cobrança indevida.</p></div>
+  <div class="c" id="suporte" hidden>
+    <b>Resumo para o atendimento do Mercado Livre</b>
+    <p class="aj">Texto montado só com os lançamentos do seu relatório e os pontos marcados acima. Revise e edite antes de usar: esta página não envia nada, você copia e cola onde quiser.</p>
+    <textarea id="suporte-texto" rows="14" spellcheck="false" aria-label="Resumo para o suporte (editável)"></textarea>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="bt" id="suporte-copiar" type="button">Copiar texto</button><button class="bt sec" id="suporte-fechar" type="button">Fechar</button><span class="aj" id="suporte-msg" aria-live="polite"></span></div>
+  </div>
 
   <h2>Vendas com envio pesado (20% ou mais do valor)</h2>
   <div class="c s"><table><thead><tr><th>Venda</th><th class="n">Valor</th><th class="n">Envio</th><th class="n">% do valor</th></tr></thead><tbody id="logisticos"></tbody></table></div>

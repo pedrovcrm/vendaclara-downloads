@@ -82,16 +82,51 @@
      Entrada em reais: venda, fixa, envio, outros, recebido; em %: tarifa.
      Saída: status "insuficiente" (com a lista do que falta), "conciliado" (diferença até R$ 0,05) ou "diferenca".
      "conciliado" só quer dizer que a conta fecha com os valores informados; não confirma que a tarifa ou o envio estão corretos. */
+  function vazio(x) { return x === null || x === undefined || x === "" || !isFinite(Number(x)); }
+  function faltando(e, nomes) { return Object.keys(nomes).filter(function (k) { return vazio(e[k]); }).map(function (k) { return nomes[k]; }); }
+  function r2(x) { return Math.round(x * 100) / 100; }
+
   function conferir(e) {
     var nomes = { venda: "valor da venda", tarifa: "tarifa (%)", fixa: "tarifa fixa por unidade", envio: "custo de envio", outros: "outros descontos", recebido: "valor recebido" };
-    var falta = Object.keys(nomes).filter(function (k) { return e[k] === null || e[k] === undefined || e[k] === "" || !isFinite(Number(e[k])); })
-      .map(function (k) { return nomes[k]; });
+    var falta = faltando(e, nomes);
     if (falta.length) return { status: "insuficiente", falta: falta };
     if (!(Number(e.venda) > 0)) return { status: "insuficiente", falta: ["valor da venda (maior que zero)"] };
     var v = Number(e.venda), tv = v * Number(e.tarifa) / 100 + Number(e.fixa);
     var esperado = v - tv - Number(e.envio) - Number(e.outros), dif = Number(e.recebido) - esperado;
-    dif = Math.round(dif * 100) / 100;
+    dif = r2(dif);
     return { status: Math.abs(dif) <= 0.05 ? "conciliado" : "diferenca", tarifaValor: tv, esperado: esperado, diferenca: dif };
+  }
+
+  /* Conferidor de venda devolvida. Só organiza os lançamentos que o vendedor informa; nunca presume estorno,
+     responsabilidade pelo frete ou regra do Mercado Livre. Valores em reais, todos positivos, exceto "pendente" (com sinal).
+     Obrigatórios: repasse (o que a venda liberou originalmente), debito (valor debitado pela devolução/reembolso),
+     restituicao (estornos lançados: tarifa, envio etc.; 0 se nenhum), freteDevolucao (frete de volta cobrado de você; 0 se nenhum).
+     Opcionais (null = não informado, nunca zero): venda (valor da venda), pendente (+ a receber / − a debitar, ainda não lançado),
+     custoProduto (custo do produto que não voltou ou não pode ser revendido: perda econômica, fora do efeito financeiro).
+     efeitoDireto = repasse − debito + restituicao − freteDevolucao (o que essa venda deixou na conta, com o que já foi lançado). */
+  function conferirDevolucao(e) {
+    var nomes = { repasse: "repasse original", debito: "valor debitado na devolução", restituicao: "restituições lançadas", freteDevolucao: "frete de devolução cobrado" };
+    var falta = faltando(e, nomes);
+    if (falta.length) return { status: "insuficiente", falta: falta };
+    var neg = Object.keys(nomes).filter(function (k) { return Number(e[k]) < 0; });
+    if (neg.length) return { status: "insuficiente", falta: neg.map(function (k) { return nomes[k] + " (sem sinal de menos)"; }) };
+    var R = Number(e.repasse), D = Number(e.debito), S = Number(e.restituicao), F = Number(e.freteDevolucao);
+    var direto = r2(R - D + S - F), pontos = [];
+    var temVenda = !vazio(e.venda), temPend = !vazio(e.pendente) && Number(e.pendente) !== 0, temCusto = !vazio(e.custoProduto);
+    if (temVenda && D > Number(e.venda) + 0.05) pontos.push("debito-maior-que-venda");
+    if (D === 0) pontos.push("sem-debito");
+    if (D > 0 && S === 0) pontos.push("sem-restituicao");
+    if (F > 0) pontos.push("frete-devolucao");
+    if (temPend) pontos.push("pendente");
+    if (direto < 0) pontos.push("saida-de-dinheiro");
+    return {
+      status: "ok", repasse: R, debito: D, restituicao: S, freteDevolucao: F, efeitoDireto: direto,
+      pendente: temPend ? Number(e.pendente) : null,
+      efeitoComPendentes: temPend ? r2(direto + Number(e.pendente)) : null,
+      custoProduto: temCusto ? Number(e.custoProduto) : null,
+      perdaEconomica: temCusto ? r2(direto - Number(e.custoProduto)) : null,
+      pontos: pontos
+    };
   }
 
   /* "1.234,56", "1234.56", "R$ 99,90" -> número */
@@ -109,7 +144,7 @@
 
   function pct(v) { return v.toFixed(1).replace(".", ",") + "%"; }
 
-  var api = { calcular: calcular, conferir: conferir, promocao: promocao, publicidade: publicidade, numero: numero, brl: brl, pct: pct };
+  var api = { calcular: calcular, conferir: conferir, conferirDevolucao: conferirDevolucao, promocao: promocao, publicidade: publicidade, numero: numero, brl: brl, pct: pct };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   raiz.VendaClaraCalculo = api;
 })(typeof window !== "undefined" ? window : globalThis);
