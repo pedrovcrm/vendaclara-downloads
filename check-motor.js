@@ -242,8 +242,9 @@
   /* Possíveis lançamentos repetidos dentro de uma mesma venda (ou entre linhas sem número de venda).
      Só débitos (valor líquido negativo) fora a linha da venda. Agrupa por descrição e valor; não remove nada e não muda totais.
      Duplicidade de importação (mesma linha em mais de um arquivo) já é tratada em juntarLiberacoes e não entra aqui.
-     Classes: possivel_repeticao (mesma data), semelhantes_datas_diferentes, compensado_por_estorno (créditos de mesmo valor
-     na mesma venda deixam no máximo um débito sem par). */
+     Classes: possivel_repeticao (mesma data), semelhantes_datas_diferentes, possivel_compensacao (créditos de mesmo valor
+     na mesma venda deixariam no máximo um débito sem par; o vínculo não é confirmado pelo relatório).
+     Linhas sem número de venda só se agrupam quando têm o mesmo identificador (SOURCE_ID). */
   async function repetidos(lanc, anonimizar) {
     var out = [];
     var chaves = Array.from(lanc.keys());
@@ -251,7 +252,8 @@
       var k = chaves[i], ls = lanc.get(k), grupos = new Map(), usados = new Set();
       ls.forEach(function (x) {
         if (x.valor >= -0.004) return;
-        var gk = x.desc.toLowerCase() + "|" + fixo(-x.valor, 2);
+        if (!k && !x.id) return; // sem número de venda e sem identificador: não há referência confiável para agrupar
+        var gk = x.desc.toLowerCase() + "|" + fixo(-x.valor, 2) + (k ? "" : "|" + x.id); // sem venda: só o mesmo identificador agrupa
         if (!grupos.has(gk)) grupos.set(gk, []);
         grupos.get(gk).push(x);
       });
@@ -265,7 +267,7 @@
         });
         var semPar = gr.length - estornos, datas = new Set(gr.map(function (x) { return x.data || "?"; }));
         var ids = gr.map(function (x) { return x.id; }).filter(Boolean);
-        var classe = semPar <= 1 ? "compensado_por_estorno" : (datas.size === 1 && !datas.has("?") ? "possivel_repeticao" : "semelhantes_datas_diferentes");
+        var classe = semPar <= 1 ? "possivel_compensacao" : (datas.size === 1 && !datas.has("?") ? "possivel_repeticao" : "semelhantes_datas_diferentes");
         out.push({ venda: k ? await codigo(k, anonimizar) : "sem número de venda", classe: classe, descricao: gr[0].desc, valor: arred(v, 2),
           estornos: estornos, mesmoId: ids.length > 1 && new Set(ids).size < ids.length,
           ocorrencias: gr.map(function (x) { return { data: x.data, descricao: x.desc, valor: arred(x.valor, 2), id: anonimizar ? null : (x.id || null) }; }) });
@@ -353,7 +355,7 @@
         valor: arred(semId.posteriores, 2) });
     var repeticoes = await repetidos(lanc, anonimizar);
     repeticoes.forEach(function (x) {
-      if (x.classe === "compensado_por_estorno") return;
+      if (x.classe === "possivel_compensacao") return;
       var base = x.ocorrencias.length + " lançamentos de \"" + x.descricao + "\" de " + brl(-x.valor);
       divergencias.push({ venda: x.venda, tipo: "repetido", classe: x.classe, evidencias: x.ocorrencias,
         o_que: x.classe === "possivel_repeticao" ? "possível lançamento repetido: " + base + " na mesma data" + (x.mesmoId ? ", com o mesmo identificador" : "")
@@ -370,8 +372,8 @@
         " venda(s) listadas em divergências e confira tarifa, envio e reembolsos.");
     if (logisticos.length)
       orient.push(logisticos.length + " venda(s) gastaram 20% ou mais do valor com envio: confira peso e medidas do pacote e se o preço está perto de uma faixa (R$ 19, R$ 49, R$ 79).");
-    var comp = repeticoes.filter(function (x) { return x.classe === "compensado_por_estorno"; }).length;
-    if (comp) orient.push(comp + " caso(s) de lançamentos iguais já compensados por estorno de mesmo valor: sem ação, só para registro.");
+    var comp = repeticoes.filter(function (x) { return x.classe === "possivel_compensacao"; }).length;
+    if (comp) orient.push(comp + " caso(s) de lançamentos iguais com crédito de mesmo valor na mesma venda: possível compensação, sem vínculo confirmado no relatório; confira no detalhe se o crédito se refere a esse lançamento.");
     if (cob.duplicadas_ignoradas) orient.push(cob.duplicadas_ignoradas + " linha(s) apareceram em mais de um arquivo e foram contadas uma vez só (duplicidade de importação, não de cobrança).");
     if (tot.retido > 0.004) orient.push(brl(tot.retido) + " estão retidos em reclamações ou reservas: acompanhe o encerramento de cada uma.");
     var insuf = [];
