@@ -238,6 +238,42 @@
     return "V-" + hex.slice(0, 6).toUpperCase();
   }
 
+
+  /* Possíveis lançamentos repetidos dentro de uma mesma venda (ou entre linhas sem número de venda).
+     Só débitos (valor líquido negativo) fora a linha da venda. Agrupa por descrição e valor; não remove nada e não muda totais.
+     Duplicidade de importação (mesma linha em mais de um arquivo) já é tratada em juntarLiberacoes e não entra aqui.
+     Classes: possivel_repeticao (mesma data), semelhantes_datas_diferentes, compensado_por_estorno (créditos de mesmo valor
+     na mesma venda deixam no máximo um débito sem par). */
+  async function repetidos(lanc, anonimizar) {
+    var out = [];
+    var chaves = Array.from(lanc.keys());
+    for (var i = 0; i < chaves.length; i++) {
+      var k = chaves[i], ls = lanc.get(k), grupos = new Map(), usados = new Set();
+      ls.forEach(function (x) {
+        if (x.valor >= -0.004) return;
+        var gk = x.desc.toLowerCase() + "|" + fixo(-x.valor, 2);
+        if (!grupos.has(gk)) grupos.set(gk, []);
+        grupos.get(gk).push(x);
+      });
+      var gks = Array.from(grupos.keys());
+      for (var j = 0; j < gks.length; j++) {
+        var gr = grupos.get(gks[j]);
+        if (gr.length < 2) continue;
+        var v = gr[0].valor, estornos = 0;
+        ls.forEach(function (x, n) {
+          if (estornos < gr.length && x.valor > 0 && !usados.has(n) && Math.abs(x.valor + v) <= 0.005) { usados.add(n); estornos += 1; }
+        });
+        var semPar = gr.length - estornos, datas = new Set(gr.map(function (x) { return x.data || "?"; }));
+        var ids = gr.map(function (x) { return x.id; }).filter(Boolean);
+        var classe = semPar <= 1 ? "compensado_por_estorno" : (datas.size === 1 && !datas.has("?") ? "possivel_repeticao" : "semelhantes_datas_diferentes");
+        out.push({ venda: k ? await codigo(k, anonimizar) : "sem número de venda", classe: classe, descricao: gr[0].desc, valor: arred(v, 2),
+          estornos: estornos, mesmoId: ids.length > 1 && new Set(ids).size < ids.length,
+          ocorrencias: gr.map(function (x) { return { data: x.data, descricao: x.desc, valor: arred(x.valor, 2), id: anonimizar ? null : (x.id || null) }; }) });
+      }
+    }
+    return out;
+  }
+
   async function resumir(arquivos, anonimizar) {
     var arqsInfo = [], validos = [], invalidas = 0;
     arquivos.forEach(function (arq) {
@@ -249,7 +285,7 @@
     });
     var j = juntarLiberacoes(validos), linhas = j[0], cob = j[1];
     var rel = linhas.filter(function (l) { return (g(l, "RECORD_TYPE") || "release").toLowerCase() === "release"; });
-    var grupos = new Map(), semId = vazio(), nSemId = 0, nSaque = 0;
+    var grupos = new Map(), semId = vazio(), nSemId = 0, nSaque = 0, lanc = new Map();
     rel.forEach(function (l) {
       var cat = categoria(desc(l));
       if (cat === "saque") { nSaque += 1; return; }
@@ -261,6 +297,11 @@
       } else { v = semId; nSemId += 1; }
       var lq = liq(l);
       v.liquido += lq;
+      if (cat !== "venda") {
+        var ck = v === semId ? "" : k;
+        if (!lanc.has(ck)) lanc.set(ck, []);
+        lanc.get(ck).push({ desc: strip(g(l, "DESCRIPTION")) || "(sem descrição)", natureza: cat, valor: lq, data: dataISO(l.DATE), id: strip(g(l, "SOURCE_ID")) });
+      }
       if (cat === "venda") {
         v.bruto += num(l.GROSS_AMOUNT);
         v.tarifa += Math.abs(num(l.MP_FEE_AMOUNT));
@@ -310,6 +351,17 @@
       divergencias.push({ venda: "sem número de venda", o_que: "cobranças sem número de venda: " + brl(semId.posteriores),
         explicacoes: "tarifa avulsa, ajuste ou cobrança sem vínculo com uma venda; confira no extrato do Mercado Pago",
         valor: arred(semId.posteriores, 2) });
+    var repeticoes = await repetidos(lanc, anonimizar);
+    repeticoes.forEach(function (x) {
+      if (x.classe === "compensado_por_estorno") return;
+      var base = x.ocorrencias.length + " lançamentos de \"" + x.descricao + "\" de " + brl(-x.valor);
+      divergencias.push({ venda: x.venda, tipo: "repetido", classe: x.classe, evidencias: x.ocorrencias,
+        o_que: x.classe === "possivel_repeticao" ? "possível lançamento repetido: " + base + " na mesma data" + (x.mesmoId ? ", com o mesmo identificador" : "")
+          : "lançamentos semelhantes em datas diferentes: " + base,
+        explicacoes: x.classe === "possivel_repeticao" ? "pode ser mais de um item, pacote ou ajuste legítimo; confira se cada lançamento corresponde a um fato diferente"
+          : "pode ser ajuste posterior, nova devolução ou cobrança legítima repetida; confira o motivo de cada lançamento",
+        valor: null });
+    });
     var conciliadas = comVenda.filter(function (e) { return e[1].reembolsos === 0 && e[1].retido === 0 && e[1].posteriores === 0; }).length;
     var investigar = arred(soma(divergencias.filter(function (d) { return d.valor && d.valor > 0; }).map(function (d) { return d.valor; })), 2);
     var orient = [];
@@ -318,6 +370,9 @@
         " venda(s) listadas em divergências e confira tarifa, envio e reembolsos.");
     if (logisticos.length)
       orient.push(logisticos.length + " venda(s) gastaram 20% ou mais do valor com envio: confira peso e medidas do pacote e se o preço está perto de uma faixa (R$ 19, R$ 49, R$ 79).");
+    var comp = repeticoes.filter(function (x) { return x.classe === "compensado_por_estorno"; }).length;
+    if (comp) orient.push(comp + " caso(s) de lançamentos iguais já compensados por estorno de mesmo valor: sem ação, só para registro.");
+    if (cob.duplicadas_ignoradas) orient.push(cob.duplicadas_ignoradas + " linha(s) apareceram em mais de um arquivo e foram contadas uma vez só (duplicidade de importação, não de cobrança).");
     if (tot.retido > 0.004) orient.push(brl(tot.retido) + " estão retidos em reclamações ou reservas: acompanhe o encerramento de cada uma.");
     var insuf = [];
     if (!rel.length) insuf.push("Nenhuma linha de liberação (RECORD_TYPE = release) foi encontrada.");
@@ -342,7 +397,7 @@
       periodo: { inicio: cob.inicio, fim: cob.fim },
       cobertura: Object.assign({}, cob, { vendas: comVenda.length, linhas_sem_venda: nSemId, vendas_fora_do_periodo: fora.length,
         linhas_invalidas: invalidas, saques_ignorados: nSaque, arquivos_info: arqsInfo }),
-      totais: tot, percentuais: percentuais, conciliadas: conciliadas, divergencias: divergencias, logisticos: logisticos.slice(0, 15),
+      totais: tot, percentuais: percentuais, conciliadas: conciliadas, divergencias: divergencias, repeticoes: repeticoes, logisticos: logisticos.slice(0, 15),
       a_investigar: investigar, recuperavel: { valor: null, nota: RECUPERAVEL }, vendas: vendas,
       dados_insuficientes: insuf, orientacoes: orient, limitacoes: LIMITACOES, anonimizado: !!anonimizar
     };
@@ -381,6 +436,14 @@
     t.push("");
     t.push("O que gostaria de esclarecer:");
     pontos.forEach(function (d) { t.push("- " + d.o_que.charAt(0).toUpperCase() + d.o_que.slice(1) + "."); });
+    pontos.filter(function (d) { return d.tipo === "repetido"; }).forEach(function (d) {
+      t.push("");
+      t.push("Lançamentos que gostaria de confirmar se correspondem a fatos diferentes:");
+      d.evidencias.forEach(function (o) {
+        var dt = o.data && /^\d{4}-\d{2}-\d{2}$/.test(o.data) ? o.data.split("-").reverse().join("/") : "data não informada";
+        t.push("- " + dt + ", \"" + o.descricao + "\", " + brl(o.valor) + (o.id ? ", identificador " + o.id : ", sem identificador no relatório"));
+      });
+    });
     t.push("");
     t.push("Peço, por favor, o detalhamento desses lançamentos e o motivo de cada um. Se algum deles precisar de revisão, gostaria de saber como solicitar.");
     t.push("");

@@ -93,6 +93,9 @@
     r.divergencias.forEach(function (d) {
       var tr = el("tr"); tr.appendChild(el("td", d.venda));
       var td = el("td", d.o_que); td.appendChild(el("div", "Possíveis explicações: " + d.explicacoes, "aj"));
+      if (d.evidencias) td.appendChild(el("div", "Lançamentos: " + d.evidencias.map(function (o) {
+        return (o.data ? o.data.split("-").reverse().join("/") : "sem data") + " " + C.brl(o.valor) + (o.id ? " (id " + o.id + ")" : "");
+      }).join("; "), "aj"));
       if (d.venda !== "sem número de venda") {
         var b = el("button", r.anonimizado ? "Resumo para o suporte (desmarque \"Ocultar os números de venda\")" : "Resumo para o suporte", "lk");
         b.type = "button"; b.disabled = !!r.anonimizado;
