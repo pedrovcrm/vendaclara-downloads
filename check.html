@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'; manifest-src 'none'; media-src 'none'; font-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: https://vendaclara-vendas.vendaclara.workers.dev; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'; manifest-src 'none'; media-src 'none'; font-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="vendaclara:sem-monitoramento" content="1">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -61,7 +61,7 @@ footer{font-size:13px;color:var(--fg3);margin-top:36px}
 <p class="lead">Abra o relatório de <b>Liberações</b> do Mercado Pago aqui e veja, em segundos, o valor bruto, o líquido, as tarifas, o envio, os reembolsos e o que merece conferência. A análise roda inteira no seu navegador: nada é enviado para o VendaClara nem para ninguém.</p>
 
 <div class="pv">
-  <div><b>Sem enviar arquivos</b>A conta é feita nesta página, no seu navegador. A página é bloqueada para qualquer conexão de rede.</div>
+  <div><b>Sem enviar arquivos</b>A conta é feita nesta página, no seu navegador, e a página bloqueia o envio de dados pela rede. Ao abrir, ela só soma uma visita anônima (página e origem do link), sem cookies e sem guardar IP.</div>
   <div><b>Sem senha nem cadastro</b>Não pedimos senha, token, código nem acesso à sua conta.</div>
   <div><b>Nada fica guardado</b>Ao fechar ou apagar, os dados somem. Nada é salvo no navegador.</div>
 </div>
@@ -146,6 +146,7 @@ footer{font-size:13px;color:var(--fg3);margin-top:36px}
   <p>VendaClara Check (protótipo). Análise educativa a partir de um relatório que você mesmo baixou; não é consultoria contábil e não substitui a conferência no Mercado Livre e no Mercado Pago. Os valores vêm do seu arquivo; percentuais e alertas são cálculos do VendaClara, não valores oficiais. VendaClara não é afiliado ao Mercado Livre nem ao Mercado Pago. <a href="privacidade.html">Privacidade</a></p>
 </footer>
 </div>
+<script src="check-contador.js"></script>
 <script src="check-motor.js"></script>
 <script src="check-exemplo.js"></script>
 <script src="check-app.js"></script>

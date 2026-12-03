@@ -78,7 +78,7 @@ td,th{border-bottom:1px solid #e3e7ef;padding:8px 6px;text-align:left;vertical-a
 <td>Consentimento (art. 7º, I), revogável a qualquer momento em /interesse/sair</td>
 </tr>
 <tr>
-<td>Contagem de visitas e de downloads do site: só números agregados por dia, página e origem do link (ex.: "instagram"), sem cookies, sem endereço IP e sem nada que identifique a pessoa</td>
+<td>Contagem de visitas e de downloads do site: só números agregados por dia, página e origem do link (ex.: "instagram"), sem cookies, sem endereço IP e sem nada que identifique a pessoa; o registro automático de requisições do nosso servidor está desligado</td>
 <td>Nosso servidor (Cloudflare KV), por até 400 dias</td>
 <td>Saber quais canais trazem interessados</td>
 <td>Legítimo interesse (art. 7º, IX), com dados que não identificam ninguém</td>
@@ -112,7 +112,7 @@ td,th{border-bottom:1px solid #e3e7ef;padding:8px 6px;text-align:left;vertical-a
 <li><strong>Base legal:</strong> consentimento (art. 7º, I), que você pode revogar a qualquer momento pelo e-mail acima.</li>
 </ul>
 <h3>3.2 VendaClara Check e calculadoras do site</h3>
-<p>Os arquivos importados diretamente no VendaClara Check são processados localmente no navegador do usuário, sem transmissão de seu conteúdo aos servidores do VendaClara e sem armazenamento persistente pela ferramenta. O VendaClara Check, a calculadora, o simulador de promoção e a calculadora de publicidade fazem as contas <strong>no seu navegador</strong>. O relatório que você abre no Check e os números que você digita <strong>não são enviados ao VendaClara nem a terceiros e não ficam guardados</strong> no navegador. A página do Check bloqueia qualquer conexão de rede e não tem ferramenta de gravação de sessão (como o Microsoft Clarity). Se você usar os botões de retorno do Check, o seu programa de e-mail abre uma mensagem pronta, sem dados do relatório; só é enviada se você decidir enviar.</p>
+<p>Os arquivos importados diretamente no VendaClara Check são processados localmente no navegador do usuário, sem transmissão de seu conteúdo aos servidores do VendaClara e sem armazenamento persistente pela ferramenta. O VendaClara Check, a calculadora, o simulador de promoção e a calculadora de publicidade fazem as contas <strong>no seu navegador</strong>. O relatório que você abre no Check e os números que você digita <strong>não são enviados ao VendaClara nem a terceiros e não ficam guardados</strong> no navegador. A página do Check bloqueia o envio de dados pela rede (fetch e similares) e não tem ferramenta de gravação de sessão (como o Microsoft Clarity). A única comunicação permitida acontece ao abrir a página, antes de qualquer arquivo ser escolhido: uma contagem agregada de visitas com o nome da página e a origem do link, sem cookies, sem identificador e sem nenhum dado do relatório. Durante a análise não há nenhuma comunicação. Se você usar os botões de retorno do Check, o seu programa de e-mail abre uma mensagem pronta, sem dados do relatório; só é enviada se você decidir enviar.</p>
 <h2>4. Compartilhamento</h2>
 <ul>
 <li><strong>Mercado Livre:</strong> o programa conversa com a API oficial em nome do usuário, com a autorização que ele concede.</li>

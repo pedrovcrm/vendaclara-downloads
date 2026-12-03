@@ -78,6 +78,22 @@
     };
   }
 
+  /* Conferidor de uma venda. Cada campo pode ser null (não informado): nunca é tratado como zero.
+     Entrada em reais: venda, fixa, envio, outros, recebido; em %: tarifa.
+     Saída: status "insuficiente" (com a lista do que falta), "conciliado" (diferença até R$ 0,05) ou "diferenca".
+     "conciliado" só quer dizer que a conta fecha com os valores informados; não confirma que a tarifa ou o envio estão corretos. */
+  function conferir(e) {
+    var nomes = { venda: "valor da venda", tarifa: "tarifa (%)", fixa: "tarifa fixa por unidade", envio: "custo de envio", outros: "outros descontos", recebido: "valor recebido" };
+    var falta = Object.keys(nomes).filter(function (k) { return e[k] === null || e[k] === undefined || e[k] === "" || !isFinite(Number(e[k])); })
+      .map(function (k) { return nomes[k]; });
+    if (falta.length) return { status: "insuficiente", falta: falta };
+    if (!(Number(e.venda) > 0)) return { status: "insuficiente", falta: ["valor da venda (maior que zero)"] };
+    var v = Number(e.venda), tv = v * Number(e.tarifa) / 100 + Number(e.fixa);
+    var esperado = v - tv - Number(e.envio) - Number(e.outros), dif = Number(e.recebido) - esperado;
+    dif = Math.round(dif * 100) / 100;
+    return { status: Math.abs(dif) <= 0.05 ? "conciliado" : "diferenca", tarifaValor: tv, esperado: esperado, diferenca: dif };
+  }
+
   /* "1.234,56", "1234.56", "R$ 99,90" -> número */
   function numero(texto) {
     var v = String(texto == null ? "" : texto).trim().replace(/[R$\s]/g, "");
@@ -93,7 +109,7 @@
 
   function pct(v) { return v.toFixed(1).replace(".", ",") + "%"; }
 
-  var api = { calcular: calcular, promocao: promocao, publicidade: publicidade, numero: numero, brl: brl, pct: pct };
+  var api = { calcular: calcular, conferir: conferir, promocao: promocao, publicidade: publicidade, numero: numero, brl: brl, pct: pct };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   raiz.VendaClaraCalculo = api;
 })(typeof window !== "undefined" ? window : globalThis);
