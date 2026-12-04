@@ -1,11 +1,12 @@
 # VendaClara
 
-> Ferramentas para vendedores do Mercado Livre no Brasil entenderem quanto sobra de cada venda depois de tarifa, envio, imposto e custos. VendaClara não é afiliado ao Mercado Livre nem ao Mercado Pago.
+> Ferramentas gratuitas, no navegador e sem cadastro, para vendedores do Mercado Livre no Brasil conferirem o que de fato receberam (repasse, devolução, lançamentos repetidos) e quanto sobra de cada venda depois de tarifa, envio, imposto e custos. VendaClara não é afiliado ao Mercado Livre nem ao Mercado Pago.
 
 O que está disponível, com o status de cada coisa:
 
+- [Conferidor de repasse](https://www.vendaclara.workers.dev/conferir-repasse.html): para uma venda, compara o repasse esperado (venda menos tarifa, envio e outros descontos informados) com o valor recebido e diz se a diferença tem explicação; lista o que procurar no relatório de Liberações. Tem modo de venda devolvida (https://www.vendaclara.workers.dev/conferir-repasse.html?modo=devolucao), que separa o efeito direto no dinheiro da perda econômica. Não pede login no Mercado Livre; diferença não é tratada como cobrança indevida.
 - [Calculadora grátis](https://www.vendaclara.workers.dev/calculadora.html): sobra por venda, preço mínimo, preço para a margem desejada, simulador de promoção (desconto máximo sem prejuízo, parte bancada pelo Mercado Livre, vendas extras necessárias) e calculadora de ACOS/ROAS de equilíbrio para o Mercado Ads. Roda no navegador; a tarifa e o frete são informados pelo vendedor.
-- [VendaClara Check](https://www.vendaclara.workers.dev/check.html) (experimental, ainda não validado com relatórios reais): lê no navegador o relatório de Liberações do Mercado Pago em CSV e mostra valor bruto liberado, tarifas, envio, reembolsos, valores retidos e movimentações a conferir. O arquivo não é enviado a nenhum servidor. Não calcula lucro (o relatório não traz custos) e não aponta valores como recuperáveis.
+- [VendaClara Check](https://www.vendaclara.workers.dev/check.html) (experimental, ainda não validado com relatórios reais): lê no navegador o relatório de Liberações do Mercado Pago em CSV e mostra valor bruto liberado, tarifas, envio, reembolsos, valores retidos e movimentações a conferir, incluindo lançamentos possivelmente repetidos (sem alterar totais), e gera um resumo neutro para o suporte. O arquivo não é enviado a nenhum servidor. Não calcula lucro (o relatório não traz custos) e não aponta valores como recuperáveis.
 - [Demonstração com dados fictícios](https://www.vendaclara.workers.dev/demo.html): como o aplicativo VendaClara Intelligence organiza divergências de repasse, alertas de margem, publicidade, promoções e o acompanhamento de casos, usando uma loja inventada.
 - [Exemplo de diagnóstico](https://www.vendaclara.workers.dev/exemplo-diagnostico.html) com dados fictícios.
 - VendaClara Intelligence: aplicativo para Windows, em beta fechado e ainda sem venda aberta. Lê os dados pela integração oficial do Mercado Livre, sem alterar anúncios, preços ou estoque. [Lista do beta](https://www.vendaclara.workers.dev/prelancamento.html).
@@ -15,6 +16,13 @@ O que está disponível, com o status de cada coisa:
 - [Como calcular o lucro de uma venda no Mercado Livre](https://www.vendaclara.workers.dev/lucro-por-venda-mercado-livre.html)
 - [Tarifas e frete: impacto na margem](https://www.vendaclara.workers.dev/tarifas-e-frete-margem-mercado-livre.html)
 - [Vendas com prejuízo](https://www.vendaclara.workers.dev/vendas-com-prejuizo-mercado-livre.html)
+- [Repasse do Mercado Livre veio menor: o que conferir](https://www.vendaclara.workers.dev/repasse-mercado-livre-veio-menor.html)
+- [Devolução no Mercado Livre: o que conferir no repasse](https://www.vendaclara.workers.dev/devolucao-mercado-livre-o-que-conferir.html)
+- [Relatório de Liberações do Mercado Pago: como ler](https://www.vendaclara.workers.dev/relatorio-de-liberacoes-mercado-pago.html)
+- [IRRF de 1,5% na comissão de marketplace](https://www.vendaclara.workers.dev/irrf-comissao-marketplace-mercado-livre.html)
+- [Promoção sem prejuízo](https://www.vendaclara.workers.dev/promocao-desconto-sem-prejuizo-mercado-livre.html)
+- [ROAS mínimo no Mercado Ads](https://www.vendaclara.workers.dev/roas-minimo-mercado-ads.html)
+- [Planilha grátis para conferir 5 pedidos](https://www.vendaclara.workers.dev/planilha.html)
 
 ## Fontes e limites
 

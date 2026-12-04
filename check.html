@@ -51,7 +51,7 @@ footer{font-size:13px;color:var(--fg3);margin-top:36px}
 [hidden]{display:none!important}
 @media (max-width:720px){.dois{grid-template-columns:1fr}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "VendaClara Check", "url": "https://www.vendaclara.workers.dev/check.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Qualquer navegador", "isAccessibleForFree": true, "inLanguage": "pt-BR", "description": "Ferramenta experimental e gratuita que lê no navegador o relatório de Liberações do Mercado Pago em CSV e mostra valor bruto liberado, tarifas, envio, reembolsos, valores retidos e movimentações a conferir. O arquivo não é enviado a nenhum servidor.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "publisher": {"@type": "Organization", "name": "VendaClara", "url": "https://www.vendaclara.workers.dev/"}, "featureList": ["Processamento local no navegador", "Sem cadastro", "Separação entre valores a investigar e valores recuperáveis", "Exportação do resumo em CSV"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "VendaClara Check", "url": "https://www.vendaclara.workers.dev/check.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Qualquer navegador", "isAccessibleForFree": true, "inLanguage": "pt-BR", "description": "Ferramenta experimental e gratuita que lê no navegador o relatório de Liberações do Mercado Pago em CSV e mostra valor bruto liberado, tarifas, envio, reembolsos, valores retidos e movimentações a conferir. O arquivo não é enviado a nenhum servidor.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "publisher": {"@type": "Organization", "name": "VendaClara", "url": "https://www.vendaclara.workers.dev/"}, "featureList": ["Processamento local no navegador", "Sem cadastro", "Separação entre o que merece conferência e o que está dentro do esperado", "Alerta de lançamentos possivelmente repetidos", "Exportação do resumo em CSV"]}</script>
 </head>
 <body>
 <div class="w">
@@ -97,7 +97,7 @@ footer{font-size:13px;color:var(--fg3);margin-top:36px}
   <div class="dois">
     <div class="c inv"><b>Valores a investigar</b><div class="k" style="margin-top:8px"><div><span>Soma dos pontos a conferir</span><b id="investigar"></b><small>não é dinheiro a receber</small></div></div>
       <p class="aj">Diferenças em relação às faixas oficiais e cobranças posteriores. Podem ter explicação legítima: confira cada uma no detalhe da venda.</p></div>
-    <div class="c rec"><b>Valores recuperáveis</b><p id="recuperavel"></p></div>
+    <div class="c rec"><b>Recuperação de valores</b><p id="recuperavel"></p></div>
   </div>
   <div class="c s"><table><thead><tr><th>Venda</th><th>O que chamou atenção</th><th class="n">Valor em questão</th></tr></thead><tbody id="divergencias"></tbody></table>
     <p class="aj">Critérios: tarifa acima da faixa percentual oficial (10% a 19%); envio acima do maior valor da tabela oficial até 10 kg; reembolso maior que o líquido da venda; cobrança posterior; débitos iguais (mesma descrição e valor) na mesma venda (sem número de venda, só com o mesmo identificador); créditos de mesmo valor contam como possível compensação. Linhas repetidas entre arquivos contam uma vez só. Os totais mantêm todos os lançamentos, e nenhum critério significa cobrança indevida.</p></div>
