@@ -65,7 +65,7 @@
     $("periodo").textContent = r.periodo.inicio ? ("Período do relatório: " + r.periodo.inicio + " a " + r.periodo.fim + ". Fonte: seu relatório de Liberações.") : "Período não identificado (sem datas válidas).";
     var k = $("kpis"); limpar(k);
     [["Valor bruto dos pagamentos liberados", t.bruto, null], ["Saldo líquido das movimentações", t.liquido, p.liquido], ["Tarifas de venda", t.tarifa, p.tarifa],
-     ["Custos de envio", t.envio, p.envio], ["Parcelamento", t.parcelamento, p.parcelamento], ["Impostos retidos", t.impostos_ml, p.impostos_ml],
+     ["Custos de envio", t.envio, p.envio], ["Parcelamento", t.parcelamento, p.parcelamento], ["Impostos retidos", t.impostos_ml, p.impostos_ml], ["Cupons e descontos", t.cupom, null],
      ["Reembolsos e devoluções", t.reembolsos, p.reembolsos], ["Retido (reclamações e reservas)", t.retido, p.retido],
      ["Cobranças posteriores", t.posteriores, p.posteriores]].forEach(function (x) {
       var d = el("div"); d.appendChild(el("span", x[0])); d.appendChild(el("b", C.brl(x[1])));
@@ -123,7 +123,7 @@
 
   function baixar() {
     var r = estado.resultado; if (!r) return;
-    var cab = ["venda", "data", "bruto", "tarifa", "envio", "parcelamento", "impostos_ml", "reembolsos", "retido", "posteriores", "liquido"];
+    var cab = ["venda", "data", "bruto", "tarifa", "envio", "parcelamento", "cupom", "impostos_ml", "reembolsos", "retido", "posteriores", "liquido"];
     var linhas = [cab.map(C.celulaSegura).join(";")];
     r.vendas.forEach(function (v) {
       linhas.push(cab.map(function (k) { var x = v[k]; return C.celulaSegura(typeof x === "number" ? String(x).replace(".", ",") : x); }).join(";"));
