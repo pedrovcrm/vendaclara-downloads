@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como calcular o preço mínimo e o preço para ter a margem que você quer no Mercado Livre · Tarivo</title>
+<meta name="description" content="Fórmula e exemplo para calcular o preço mínimo e o preço de venda para a margem desejada no Mercado Livre, com a armadilha das faixas de envio de 2026.">
+<link rel="canonical" href="https://www.vendaclara.workers.dev/preco-minimo-margem-mercado-livre.html">
+<meta property="og:title" content="Como calcular o preço mínimo e o preço para ter a margem que você quer no Mercado Livre"><meta property="og:description" content="Fórmula e exemplo para calcular o preço mínimo e o preço de venda para a margem desejada no Mercado Livre, com a armadilha das faixas de envio de 2026."><meta property="og:type" content="article"><meta property="og:url" content="https://www.vendaclara.workers.dev/preco-minimo-margem-mercado-livre.html">
+<style>
+:root{--fg:#14171f;--fg2:#4a5160;--fg3:#6b7280;--line:#e3e6ec;--bg:#f6f7f9;--brand:#0E5A4B;--brand2:#E3F0EC;--ok:#127a4a;--okbg:#e6f5ee;--warn:#9a5b00;--warnbg:#fff4e0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}img{max-width:100%;display:block}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+header.top .w{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:750;font-size:19px;color:var(--fg);text-decoration:none}
+.logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#0E5A4B,#5aa2ff);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+nav.m{margin-left:auto;display:flex;gap:22px;font-size:15px}nav.m a{color:var(--fg2);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;font-weight:650;text-decoration:none;padding:13px 22px;border-radius:10px;font-size:16px;border:1px solid var(--brand)}
+.btn:hover{filter:brightness(1.07)}.btn.sec{background:#fff;color:var(--fg);border-color:#cfd4dd}.btn.peq{padding:8px 14px;font-size:14.5px}
+.hero{padding:72px 0 40px;background:linear-gradient(180deg,#EEF6F3 0%,#fff 100%)}
+.hero h1{font-size:48px;line-height:1.1;letter-spacing:-.025em;margin:0 0 18px;max-width:820px}
+.hero p.l{font-size:20px;color:var(--fg2);max-width:720px;margin:0 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.nota{font-size:14px;color:var(--fg3);margin-top:12px}
+.shot{margin:44px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(20,30,60,.12)}
+.shot figcaption,.cap{font-size:13.5px;color:var(--fg3);padding:10px 14px;background:#fafbfc;border-top:1px solid var(--line)}
+section{padding:72px 0}section.alt{background:var(--bg)}
+h2{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:0 0 14px}h3{font-size:19px;margin:0 0 6px}
+.sub{color:var(--fg2);font-size:18px;max-width:760px;margin:0 0 36px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.card p{margin:0;color:var(--fg2);font-size:16px}
+.num{font-size:13px;font-weight:700;color:var(--brand);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.cl{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;margin-bottom:10px}
+.cl.m{background:#e6f5ee;color:#0b5c37}.cl.e{background:#E3F0EC;color:#1747c2}.cl.h{background:#f1f2f5;color:#5b6272;border:1px dashed #c4c9d3}
+ul.ok{list-style:none;padding:0;margin:0}ul.ok li{padding:7px 0 7px 30px;position:relative;color:var(--fg2)}ul.ok li:before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:800}
+ul.nao li:before{content:"–";color:var(--fg3)}
+.preco{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
+.box{border:2px solid var(--brand);border-radius:16px;padding:32px;background:#fff}
+.valor{font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1}.valor small{font-size:18px;font-weight:600;color:var(--fg3);letter-spacing:0}
+.comp{border:1px solid var(--line);border-radius:16px;padding:28px;background:var(--bg)}
+.comp table{width:100%;border-collapse:collapse;font-size:15.5px}.comp td{padding:10px 0;border-bottom:1px solid var(--line)}.comp td:last-child{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:650;font-size:17px}details p{color:var(--fg2);margin:10px 0 0}
+footer{padding:40px 0;border-top:1px solid var(--line);font-size:14px;color:var(--fg3)}footer .w{display:flex;gap:24px;flex-wrap:wrap}
+.selo{display:inline-flex;gap:8px;align-items:center;background:var(--okbg);color:var(--ok);font-weight:650;font-size:14px;border-radius:20px;padding:5px 12px;margin-bottom:18px}
+.cl.x{background:var(--warnbg);color:var(--warn)}
+.card .lk{display:inline-block;margin-top:12px;font-weight:650;text-decoration:none}
+.g3.f .card{display:flex;flex-direction:column}.g3.f .card .lk{margin-top:auto;padding-top:12px}
+@media(max-width:860px){.hero h1{font-size:34px}.hero{padding:36px 0 28px}.hero p.l{font-size:17px;margin-bottom:22px}.selo{font-size:13px}.ctas .btn{width:100%;justify-content:center}header.top .btn.peq{padding:7px 11px;font-size:14px}.g3,.g2,.preco{grid-template-columns:1fr}nav.m{display:none}h2{font-size:27px}section{padding:52px 0}}
+</style>
+<style>
+.art{max-width:760px;margin:0 auto;padding:28px 20px 60px}.art h1{font-size:34px;line-height:1.2;margin:14px 0 10px}.art h2{font-size:23px;margin:32px 0 8px}
+.art p,.art li{color:var(--fg2);font-size:17px}.art table{width:100%;border-collapse:collapse;margin:12px 0;font-size:16px}.art td,.art th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}.art td.r,.art th.r{text-align:right}
+.art .ex{background:var(--bg);border-radius:12px;padding:14px 16px;font-size:15.5px}.art .cta{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:30px 0;background:#fff}
+.art .formula{background:#0b142c;color:#fff;border-radius:12px;padding:14px 16px;font-family:ui-monospace,Consolas,monospace;font-size:15px}
+.art .video{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#0b142c;margin:18px 0 6px}.art .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.art .tab{overflow-x:auto;-webkit-overflow-scrolling:touch}.art .tab table{font-size:14.5px;min-width:520px}.art .tab td,.art .tab th{white-space:nowrap}
+.art .sumario{font-size:15.5px}.art .sumario a{text-decoration:none}
+</style>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfwd95efmc");</script></head>
+<body>
+<div class="art">
+<p><a href="index.html"><img src="img/tarivo-icone.svg" alt="" width="20" height="20" style="vertical-align:-4px;margin-right:6px">Tarivo</a> · <a href="calculadora.html?origem=guia-preco">Calculadora grátis</a></p>
+<h1>Como calcular o preço mínimo e o preço para ter a margem que você quer no Mercado Livre</h1>
+<p class="nota" style="font-size:14px;margin:0">Atualizado em 09/12/2026 · com vídeo</p>
+<div class="ex" style="border-left:4px solid var(--brand);margin:14px 0"><b>Resposta rápida:</b> <b>preço mínimo = custos em reais ÷ (1 − porcentagens)</b> e <b>preço para a margem = custos em reais ÷ (1 − porcentagens − margem)</b>. Os custos em reais são produto, envio e embalagem; as porcentagens são tarifa, imposto e publicidade. Depois, confira se o preço encontrado continua na mesma faixa da tabela de envio.</div>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/gtJVb2P_niY" title="Como calcular o preço mínimo e o preço para ter a margem que você quer no Mercado Livre" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<h2>O que é preço mínimo e o que é margem</h2>
+<p><b>Preço mínimo</b> é o menor preço em que a venda não dá prejuízo: tudo o que sai da venda é pago e sobra zero. <b>Margem</b> é quanto sobra, em porcentagem do preço de venda. Margem não é markup: o markup é calculado sobre o custo do produto.</p>
+<h2>O exemplo</h2>
+<p class="ex">Valores hipotéticos: custo do produto R$ 30,00, embalagem R$ 2,00, tarifa de 13% (Clássico), imposto de 6%, pacote de 0,5 a 1 kg vendido por Full com reputação verde. Custo de envio da tabela oficial do Mercado Livre (consultada em 25/11/2026): R$ 8,45 para preços de R$ 49 a R$ 78,99 e R$ 14,45 de R$ 79 a R$ 99,99.</p>
+<h2>Preço mínimo em 3 passos</h2>
+<div class="formula">1. custos em reais: 30,00 + 2,00 + 8,45 = 40,45<br>2. porcentagens: 13% + 6% = 19%<br>3. preço mínimo = 40,45 ÷ (1 − 0,19) = R$ 49,94</div>
+<p>R$ 49,94 está entre R$ 49 e R$ 78,99, a faixa do envio usado. A conta fecha.</p>
+<h2>Preço para a margem que você quer</h2>
+<div class="formula">20% de margem: 40,45 ÷ (1 − 0,19 − 0,20) = R$ 66,31</div>
+<p>R$ 66,31 também fica na faixa de R$ 49 a R$ 78,99. Nesse preço sobram R$ 13,26 por venda, 20% do preço.</p>
+<h2>A armadilha das faixas de envio</h2>
+<p>Para 30% de margem, a mesma conta dá 40,45 ÷ 0,51 = <b>R$ 79,31</b>. Só que, a partir de R$ 79, o envio da tabela passa de R$ 8,45 para R$ 14,45. Refazendo com o envio certo:</p>
+<div class="formula">(30,00 + 2,00 + 14,45) ÷ (1 − 0,19 − 0,30) = 46,45 ÷ 0,51 = R$ 91,08</div>
+<p>Anunciando a R$ 79,31, a margem real seria de 22,4%, não de 30%. <b>Regra prática:</b> sempre que o preço mudar de faixa, troque o custo de envio e refaça a conta.</p>
+<table><tr><th>Resultado do exemplo</th><th class="r">Preço</th></tr>
+<tr><td>Preço mínimo</td><td class="r">R$ 49,94</td></tr>
+<tr><td>Preço para 20% de margem</td><td class="r">R$ 66,31</td></tr>
+<tr><td>Preço para 30% de margem</td><td class="r">R$ 91,08</td></tr></table>
+<p>Para entender cada custo, veja o guia <a href="lucro-por-venda-mercado-livre.html">como calcular o lucro de uma venda</a>.</p>
+<h2 id="faq">Perguntas frequentes</h2>
+<h3 style="font-size:18px;margin:16px 0 4px">Como calcular o preço mínimo de venda no Mercado Livre?</h3>
+<p>Some os custos em reais (produto, envio e embalagem), some as porcentagens (tarifa, imposto e publicidade) e divida os custos por 1 menos as porcentagens. Confira se o resultado cai na mesma faixa de envio que você usou.</p>
+<h3 style="font-size:18px;margin:16px 0 4px">Como calcular o preço para ter uma margem de lucro?</h3>
+<p>Some a margem desejada às porcentagens e divida os custos em reais por 1 menos esse total. Exemplo hipotético: R$ 40,45 ÷ (1 − 0,19 − 0,20) = R$ 66,31 para 20% de margem.</p>
+<h3 style="font-size:18px;margin:16px 0 4px">Margem e markup são a mesma coisa?</h3>
+<p>Não. A margem é calculada sobre o preço de venda; o markup, sobre o custo. 30% de markup sobre R$ 50 dá R$ 65, mas a margem sobre o preço é de 23,1%.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular o preço mínimo de venda no Mercado Livre?", "acceptedAnswer": {"@type": "Answer", "text": "Some os custos em reais (produto, envio e embalagem), some as porcentagens (tarifa, imposto e publicidade) e divida os custos por 1 menos as porcentagens. Confira se o resultado cai na mesma faixa de envio que você usou."}}, {"@type": "Question", "name": "Como calcular o preço para ter uma margem de lucro?", "acceptedAnswer": {"@type": "Answer", "text": "Some a margem desejada às porcentagens e divida os custos em reais por 1 menos esse total. Exemplo hipotético: R$ 40,45 ÷ (1 − 0,19 − 0,20) = R$ 66,31 para 20% de margem."}}, {"@type": "Question", "name": "Margem e markup são a mesma coisa?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A margem é calculada sobre o preço de venda; o markup, sobre o custo. 30% de markup sobre R$ 50 dá R$ 65, mas a margem sobre o preço é de 23,1%."}}]}</script>
+<div class="cta"><p style="margin-top:0"><b>Faça a conta com os seus números.</b> A calculadora gratuita mostra a sobra, a margem, o preço mínimo e o preço para a margem que você quer, sem cadastro e sem instalar nada.</p>
+<p style="margin-bottom:0"><a class="btn" href="calculadora.html?origem=guia-preco">Abrir a calculadora</a></p></div>
+<p>Quer essa conta para todos os seus pedidos, com a tarifa e o envio que realmente saíram de cada venda? O Tarivo, programa para Windows, faz isso lendo suas vendas pela integração oficial do Mercado Livre e está em <b>beta gratuito</b>. <a href="prelancamento.html?origem=guia-preco&beta=1">Quero participar do beta</a>.</p>
+<p><b>Planilha grátis:</b> confira 5 pedidos reais e veja se o repasse do ML bate com a conta. <a href="img/conferir-5-pedidos-mercado-livre.xlsx" download onclick="try{fetch('https://vendaclara-vendas.vendaclara.workers.dev/v?p=planilha&amp;o=guia',{mode:'no-cors',keepalive:true})}catch(e){}">Baixar a planilha (Excel)</a> · Vídeos curtos: <a href="https://www.youtube.com/channel/UC-REFEwIEN7qJQr--z5ZCLg" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/tarivoapp/" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@vendaclara.app" rel="noopener">TikTok</a></p>
+<p class="nota" style="font-size:14px">Os exemplos desta página são hipotéticos, com números escolhidos para ilustrar a conta; só a tabela de envio é a oficial, na data indicada. Tarifas e custos de envio mudam com o tempo, a categoria e a sua conta: confira sempre os valores do seu anúncio no Mercado Livre e o imposto com o seu contador. O Tarivo não é afiliado ao Mercado Livre. Guias: <a href="lucro-por-venda-mercado-livre.html">lucro por venda</a> · <a href="tarifas-e-frete-margem-mercado-livre.html">tarifas e frete</a> · <a href="vendas-com-prejuizo-mercado-livre.html">vendas com prejuízo</a> · <a href="planilha-ou-ferramenta-lucro-mercado-livre.html">planilha ou ferramenta?</a> · <a href="tarifa-mercado-livre-2027-cide-digital.html">tarifas em 2027</a>.</p>
+</div>
+<script>/* contagem agregada de visitas por página e origem: sem cookies, sem IP, sem dados pessoais */
+try{var o=(new URLSearchParams(location.search).get("origem")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,40);fetch("https://vendaclara-vendas.vendaclara.workers.dev/v?p=guia-preco&o="+encodeURIComponent(o),{mode:"no-cors",keepalive:true});}catch(e){}</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+a77a6b166ac6c7a1b3c6e0bd893b72eabe6a3d3e0bc81b2ff2189ab1bf27cb4d *VendaClara-Instalador-0.11.5.exe
+9a3fd023d9f6e9df438eb1b3073599142639ffaa241bf2a06dd12f7e802ded39 *VendaClara-Instalador-0.13.3.exe
+9a3fd023d9f6e9df438eb1b3073599142639ffaa241bf2a06dd12f7e802ded39 *VendaClara-Instalador.exe

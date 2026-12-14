@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Política de privacidade · Tarivo</title><meta name="description" content="Como o Tarivo trata dados: o que fica no seu computador, o que guardamos no site e seus direitos pela LGPD."><link rel="canonical" href="https://www.vendaclara.workers.dev/privacidade.html"><meta name="robots" content="index"><style>body{font:16px/1.6 Inter,system-ui,"Segoe UI",Roboto,sans-serif;color:#1d2433;max-width:820px;margin:0 auto;padding:32px 20px 60px}
+a{color:#2457e6}h1{font-size:30px;line-height:1.2}h2{margin-top:32px;font-size:21px}table{border-collapse:collapse;width:100%;margin:14px 0}
+td,th{border-bottom:1px solid #e3e7ef;padding:8px 6px;text-align:left;vertical-align:top}blockquote{margin:0;padding:12px 16px;background:#fff6e0;border-radius:8px}
+.topo{margin-bottom:24px;font-weight:700}.topo a{text-decoration:none;color:#1d2433}.rodape{margin-top:48px;color:#6b7385;font-size:14px}</style><script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfwd95efmc");</script></head><body><div class="topo"><a href="index.html"><img src="img/tarivo-icone.svg" alt="" width="20" height="20" style="vertical-align:-4px;margin-right:6px">Tarivo</a></div><h1>Política de Privacidade do Tarivo</h1>
+<p>Última atualização: 26/11/2026</p>
+<h2>1. Resumo</h2>
+<ul>
+<li>O Tarivo roda <strong>no seu computador</strong>. Anúncios, vendas, custos e o acesso ao Mercado Livre ficam guardados <strong>no seu computador</strong>, cifrados.</li>
+<li><strong>Não recebemos</strong> seus dados de vendas, custos ou anúncios. Não temos servidor que guarde essas informações.</li>
+<li>Dados de <strong>compradores</strong> (nome, apelido, endereço, documento) são <strong>descartados</strong> antes de gravar. Ficam só número do pedido, item, quantidade, valor e data.</li>
+<li>Na compra da licença, o Mercado Pago nos informa nome, e-mail e dados do pagamento, usados para emitir a licença, cumprir obrigações fiscais e prestar suporte.</li>
+</ul>
+<h2>2. Controlador</h2>
+<p><strong>Pedro Vitor Cordeiro Roque de Melo</strong>, <strong>CPF 044.445.711-95</strong>, e-mail <strong>vendaclara4@gmail.com</strong>. Encarregado (DPO): <strong>o próprio titular, pelo e-mail acima</strong>.</p>
+<h2>3. Quais dados, onde e para quê</h2>
+<table>
+<thead>
+<tr>
+<th>Dado</th>
+<th>Onde fica</th>
+<th>Finalidade</th>
+<th>Base legal (LGPD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anúncios, visitas, pedidos (sem dados do comprador), tarifas e frete do Mercado Livre</td>
+<td>Computador do usuário</td>
+<td>Calcular lucro, recomendações e alertas</td>
+<td>O usuário trata os próprios dados; o Tarivo é ferramenta local.</td>
+</tr>
+<tr>
+<td>Custos, impostos e preferências informados</td>
+<td>Computador do usuário</td>
+<td>Mesmo acima</td>
+<td>Idem</td>
+</tr>
+<tr>
+<td>Autorização de acesso ao Mercado Livre (token)</td>
+<td>Computador do usuário, cifrado</td>
+<td>Atualizar os dados</td>
+<td>Idem</td>
+</tr>
+<tr>
+<td>E-mail e senha do Tarivo</td>
+<td>Computador do usuário (senha só como hash)</td>
+<td>Proteger o acesso local</td>
+<td>Idem</td>
+</tr>
+<tr>
+<td>Código de autorização e tokens durante a conexão</td>
+<td>Passam pelo nosso intermediário de conexão (Cloudflare), <strong>sem gravação</strong></td>
+<td>Trocar o código pelo acesso sem expor a chave secreta do aplicativo</td>
+<td>Execução de contrato (art. 7º, V)</td>
+</tr>
+<tr>
+<td>Identificador da licença + <strong>resumo criptográfico (SHA-256)</strong> do id da conta do Mercado Livre — o id real não sai do computador</td>
+<td>Nosso servidor de licenças (Cloudflare KV)</td>
+<td>Garantir 1 licença por conta do ML e permitir troca de computador sem suporte</td>
+<td>Execução de contrato (art. 7º, V)</td>
+</tr>
+<tr>
+<td>Nome, e-mail e dados do pagamento da licença</td>
+<td>Mercado Pago; consultados pelo nosso emissor de licença para emitir a chave e, no máximo uma vez por dia, para saber se o pagamento foi devolvido (guardamos só "devolvido" ou "ok" por 24 horas)</td>
+<td>Emitir licença, revogar licença reembolsada, suporte, obrigações fiscais</td>
+<td>Execução de contrato e obrigação legal (art. 7º, II e V)</td>
+</tr>
+<tr>
+<td>Pedido de arrependimento: número do pagamento, data e hora</td>
+<td>Nosso servidor de licenças</td>
+<td>Comprovar o pedido e fazer a devolução</td>
+<td>Obrigação legal (art. 7º, II) e execução de contrato</td>
+</tr>
+<tr>
+<td>Lista de interessados (pré-lançamento): nome, e-mail, perfil, faixa de vendas, canais, interesse no beta, origem da visita, data e texto do consentimento</td>
+<td>Nosso servidor (Cloudflare KV); o endereço IP não é guardado</td>
+<td>Avisar do lançamento e convidar para o beta</td>
+<td>Consentimento (art. 7º, I), revogável a qualquer momento em /interesse/sair</td>
+</tr>
+<tr>
+<td>Contagem de visitas e de downloads do site: só números agregados por dia, página e origem do link (ex.: "instagram"), sem cookies, sem endereço IP e sem nada que identifique a pessoa; o registro automático de requisições do nosso servidor está desligado</td>
+<td>Nosso servidor (Cloudflare KV), por até 400 dias</td>
+<td>Saber quais canais trazem interessados</td>
+<td>Legítimo interesse (art. 7º, IX), com dados que não identificam ninguém</td>
+</tr>
+<tr>
+<td>Uso das páginas públicas do site (vendaclara.workers.dev): cliques, rolagem, tipo de aparelho e navegador, coletados pelo Microsoft Clarity com todo o texto da página e tudo o que é digitado mascarado (não vemos o que você escreve nem os números que coloca na calculadora), sem cookies</td>
+<td>Microsoft Clarity, pelos prazos da Microsoft</td>
+<td>Encontrar erros e partes confusas do site</td>
+<td>Legítimo interesse (art. 7º, IX). Não é usado no programa nem nas páginas do beta</td>
+</tr>
+<tr>
+<td>E-mails de suporte</td>
+<td>Caixa de e-mail Google (Gmail)</td>
+<td>Atendimento</td>
+<td>Execução de contrato</td>
+</tr>
+</tbody>
+</table>
+<p>O Tarivo também acessa, sem enviar dados da loja: notícias públicas (Google Notícias) e um arquivo público para saber se há nova versão.</p>
+<h3>3.1 Diagnóstico financeiro gratuito (relatórios enviados por você)</h3>
+<p>Só existe se você pedir. Funciona assim:</p>
+<ul>
+<li><strong>Autorização específica:</strong> antes de enviar, você confirma por e-mail que autoriza a análise daquele(s) arquivo(s) só para gerar o seu diagnóstico.</li>
+<li><strong>Finalidade única:</strong> gerar e devolver o relatório de diagnóstico. Nenhum uso comercial, estatístico ou de marketing dos seus dados sem uma nova autorização específica. Exemplos públicos usam somente dados fictícios.</li>
+<li><strong>Canal:</strong> somente por e-mail (vendaclara4@gmail.com). O Direct do Instagram serve só para o primeiro contato: não envie relatórios por lá.</li>
+<li><strong>Minimização:</strong> pedimos apenas o relatório de Liberações do Mercado Pago (CSV) e, se você quiser, uma planilha com o custo de cada venda. Não envie extratos bancários, notas fiscais, documentos pessoais ou dados de compradores. O relatório de Liberações não traz nome, CPF ou endereço de compradores; se o seu arquivo tiver colunas extras, você pode apagá-las antes de enviar.</li>
+<li><strong>Nunca pedimos</strong> senha, código de verificação, token ou acesso à sua conta.</li>
+<li><strong>Processamento local:</strong> a análise roda no computador do responsável pelo Tarivo, sem enviar seus arquivos a outros serviços. O acesso é restrito ao responsável.</li>
+<li><strong>Números de venda:</strong> saem trocados por códigos no relatório. Isso reduz a exposição, mas não é anonimização irreversível: quem tem o relatório original consegue relacionar os valores.</li>
+<li><strong>Retenção e exclusão:</strong> os arquivos financeiros fornecidos voluntariamente para a realização do diagnóstico serão utilizados exclusivamente para essa finalidade, mantidos com acesso restrito e excluídos após a conclusão da análise, observado o prazo máximo de 30 dias a partir do recebimento, ressalvadas as hipóteses de conservação legalmente autorizadas. A exclusão abrange as cópias de trabalho no computador do responsável e a mensagem com os anexos na caixa de e-mail, incluindo a lixeira. Cópias técnicas mantidas internamente pelo provedor de e-mail seguem os prazos e a política do provedor, sobre os quais não temos controle. Guardamos só o registro de que o diagnóstico foi feito (data e e-mail), para atendimento.</li>
+<li><strong>Base legal:</strong> consentimento (art. 7º, I), que você pode revogar a qualquer momento pelo e-mail acima.</li>
+</ul>
+<h3>3.2 Tarivo Check e calculadoras do site</h3>
+<p>Os arquivos importados diretamente no Tarivo Check são processados localmente no navegador do usuário, sem transmissão de seu conteúdo aos servidores do Tarivo e sem armazenamento persistente pela ferramenta. O Tarivo Check, a calculadora, o simulador de promoção e a calculadora de publicidade fazem as contas <strong>no seu navegador</strong>. O relatório que você abre no Check e os números que você digita <strong>não são enviados ao Tarivo nem a terceiros e não ficam guardados</strong> no navegador. A página do Check bloqueia o envio de dados pela rede (fetch e similares) e não tem ferramenta de gravação de sessão (como o Microsoft Clarity). A única comunicação permitida acontece ao abrir a página, antes de qualquer arquivo ser escolhido: uma contagem agregada de visitas com o nome da página e a origem do link, sem cookies, sem identificador e sem nenhum dado do relatório. Durante a análise não há nenhuma comunicação. Se você usar os botões de retorno do Check, o seu programa de e-mail abre uma mensagem pronta, sem dados do relatório; só é enviada se você decidir enviar.</p>
+<h2>4. Compartilhamento</h2>
+<ul>
+<li><strong>Mercado Livre:</strong> o programa conversa com a API oficial em nome do usuário, com a autorização que ele concede.</li>
+<li><strong>Mercado Pago:</strong> processa o pagamento da licença.</li>
+<li><strong>Cloudflare:</strong> hospeda o intermediário de conexão (não grava dados) e o emissor de licença, que guarda apenas o identificador da licença, o resumo criptográfico da conta vinculada, o registro de início do teste grátis (também como resumo criptográfico), os pedidos de arrependimento (número do pagamento e data) e eventuais revogações. Os registros técnicos da própria Cloudflare seguem a política dela.</li>
+<li><strong>Microsoft (Clarity):</strong> recebe dados de navegação das páginas públicas do site, com o texto mascarado, para medir o uso das páginas.</li>
+<li>Não vendemos nem cedemos dados.</li>
+</ul>
+<h2>5. Segurança</h2>
+<p>Senha local com PBKDF2-SHA256 (310 mil iterações) e bloqueio após tentativas erradas; tokens cifrados com chave guardada pelo sistema operacional (DPAPI no Windows); programa acessível só pelo próprio computador (127.0.0.1); proteção contra requisições de outros sites; registros sem senhas nem tokens.</p>
+<h2>6. Seus direitos</h2>
+<p>Como os dados da loja ficam no seu computador, você mesmo pode <strong>exportá-los</strong> (Configurações → Dados → Exportar) e <strong>excluí-los</strong> (Configurações → Dados → Excluir). Também pode revogar o acesso do Tarivo no Mercado Livre a qualquer momento. Para dados de compra e suporte que estão conosco, escreva para vendaclara4@gmail.com: atenderemos confirmação, acesso, correção, eliminação e demais direitos do art. 18 da LGPD.</p>
+<h2>7. Retenção</h2>
+<ul>
+<li><strong>Arquivos importados no Tarivo Check:</strong> nenhum armazenamento persistente; o conteúdo não chega ao Tarivo.</li>
+<li><strong>Arquivos recebidos para o diagnóstico assistido:</strong> excluídos após a conclusão da análise, no máximo 30 dias depois do recebimento, ressalvadas as hipóteses legais de conservação (seção 3.1).</li>
+<li><strong>Lista de interessados e beta:</strong> até 12 meses após a sua última interação conosco (por exemplo, um novo cadastro ou uma resposta), salvo outra finalidade legítima que informaremos. Você pode sair antes em /interesse/sair.</li>
+<li><strong>Dados de clientes (compra da licença):</strong> durante a relação contratual e pelos prazos exigidos pela legislação aplicável, como a fiscal.</li>
+<li><strong>Dados locais do programa:</strong> ficam no seu computador até você excluir.</li>
+<li><strong>E-mails de suporte:</strong> 12 meses.</li>
+<li><strong>Contagem agregada de visitas:</strong> até 400 dias (seção 3).</li>
+</ul>
+<p>Pedidos de exclusão e os demais direitos do art. 18 da LGPD são atendidos conforme a legislação aplicável, pelo e-mail vendaclara4@gmail.com. Não conseguimos apagar dados guardados por serviços que não controlamos (por exemplo, Mercado Livre, Mercado Pago, provedor de e-mail ou seu próprio programa de e-mail); nesses casos, indicamos como pedir a exclusão a eles.</p>
+<h2>8. Alterações</h2>
+<p>Avisaremos mudanças relevantes na página do produto e no próprio programa.</p><p class="rodape">Pedro Vitor Cordeiro Roque de Melo · CPF 044.445.711-95 · QNA, 36, Taguatinga Norte, Brasilia/DF, 72.110-360 · vendaclara4@gmail.com</p></body></html>
