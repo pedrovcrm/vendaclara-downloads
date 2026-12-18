@@ -8,7 +8,7 @@ td,th{border-bottom:1px solid #e3e7ef;padding:8px 6px;text-align:left;vertical-a
 <li>O Tarivo roda <strong>no seu computador</strong>. Anúncios, vendas, custos e o acesso ao Mercado Livre ficam guardados <strong>no seu computador</strong>, cifrados.</li>
 <li><strong>Não recebemos</strong> seus dados de vendas, custos ou anúncios. Não temos servidor que guarde essas informações.</li>
 <li>Dados de <strong>compradores</strong> (nome, apelido, endereço, documento) são <strong>descartados</strong> antes de gravar. Ficam só número do pedido, item, quantidade, valor e data.</li>
-<li>Na compra da licença, o Mercado Pago nos informa nome, e-mail e dados do pagamento, usados para emitir a licença, cumprir obrigações fiscais e prestar suporte.</li>
+<li>Na assinatura ou no pagamento por Pix, o Mercado Pago nos informa nome, e-mail e dados do pagamento (valor, data, situação de cada cobrança; nunca dados do cartão), usados para emitir e renovar a licença, cumprir obrigações fiscais e prestar suporte.</li>
 </ul>
 <h2>2. Controlador</h2>
 <p><strong>Pedro Vitor Cordeiro Roque de Melo</strong>, <strong>CPF 044.445.711-95</strong>, e-mail <strong>vendaclara4@gmail.com</strong>. Encarregado (DPO): <strong>o próprio titular, pelo e-mail acima</strong>.</p>
@@ -60,10 +60,16 @@ td,th{border-bottom:1px solid #e3e7ef;padding:8px 6px;text-align:left;vertical-a
 <td>Execução de contrato (art. 7º, V)</td>
 </tr>
 <tr>
-<td>Nome, e-mail e dados do pagamento da licença</td>
-<td>Mercado Pago; consultados pelo nosso emissor de licença para emitir a chave e, no máximo uma vez por dia, para saber se o pagamento foi devolvido (guardamos só "devolvido" ou "ok" por 24 horas)</td>
-<td>Emitir licença, revogar licença reembolsada, suporte, obrigações fiscais</td>
-<td>Execução de contrato e obrigação legal (art. 7º, II e V)</td>
+<td>Nome, e-mail e dados do pagamento da assinatura</td>
+<td>Mercado Pago; consultados pelo nosso emissor de licença para emitir a chave e, quando o aplicativo confirma a licença (no máximo 1 vez por dia), para saber o fim do período pago e se algum pagamento foi devolvido (guardamos a situação calculada por até 6 horas e "devolvido"/"ok" por 24 horas)</td>
+<td>Emitir e renovar a licença, cumprir obrigações fiscais e suporte</td>
+<td>Execução de contrato (art. 7º, V) e obrigação legal (art. 7º, II)</td>
+</tr>
+<tr>
+<td>E-mail informado ao assinar (para recuperar a chave) e registro de cancelamento, de cobranças (situação, valor e data) e de dias de uso do app (só a contagem de dias em que a licença foi confirmada, sem nenhum dado da loja)</td>
+<td>Nosso servidor de licenças (Cloudflare KV), até 800 dias</td>
+<td>Recuperar a chave, comprovar cancelamento e renovação, atender pedidos</td>
+<td>Execução de contrato (art. 7º, V) e legítimo interesse (art. 7º, IX)</td>
 </tr>
 <tr>
 <td>Pedido de arrependimento: número do pagamento, data e hora</td>
@@ -125,7 +131,7 @@ td,th{border-bottom:1px solid #e3e7ef;padding:8px 6px;text-align:left;vertical-a
 <h2>4. Compartilhamento</h2>
 <ul>
 <li><strong>Mercado Livre:</strong> o programa conversa com a API oficial em nome do usuário, com a autorização que ele concede.</li>
-<li><strong>Mercado Pago:</strong> processa o pagamento da licença.</li>
+<li><strong>Mercado Pago:</strong> processa a assinatura e os pagamentos por Pix.</li>
 <li><strong>Cloudflare:</strong> hospeda o intermediário de conexão (não grava dados) e o emissor de licença, que guarda apenas o identificador da licença, o resumo criptográfico da conta vinculada, o registro de início do teste grátis (também como resumo criptográfico), os pedidos de arrependimento (número do pagamento e data) e eventuais revogações. Os registros técnicos da própria Cloudflare seguem a política dela.</li>
 <li><strong>Microsoft (Clarity):</strong> recebe dados de navegação das páginas públicas do site, com o texto mascarado, para medir o uso das páginas.</li>
 <li>Não vendemos nem cedemos dados.</li>
@@ -139,7 +145,7 @@ td,th{border-bottom:1px solid #e3e7ef;padding:8px 6px;text-align:left;vertical-a
 <li><strong>Arquivos importados no Tarivo Check:</strong> nenhum armazenamento persistente; o conteúdo não chega ao Tarivo.</li>
 <li><strong>Arquivos recebidos para o diagnóstico assistido:</strong> excluídos após a conclusão da análise, no máximo 30 dias depois do recebimento, ressalvadas as hipóteses legais de conservação (seção 3.1).</li>
 <li><strong>Lista de interessados e beta:</strong> até 12 meses após a sua última interação conosco (por exemplo, um novo cadastro ou uma resposta), salvo outra finalidade legítima que informaremos. Você pode sair antes em /interesse/sair.</li>
-<li><strong>Dados de clientes (compra da licença):</strong> durante a relação contratual e pelos prazos exigidos pela legislação aplicável, como a fiscal.</li>
+<li><strong>Dados de clientes (assinatura):</strong> durante a relação contratual e pelos prazos exigidos pela legislação aplicável, como a fiscal.</li>
 <li><strong>Dados locais do programa:</strong> ficam no seu computador até você excluir.</li>
 <li><strong>E-mails de suporte:</strong> 12 meses.</li>
 <li><strong>Contagem agregada de visitas:</strong> até 400 dias (seção 3).</li>
