@@ -98,6 +98,6 @@ footer{padding:40px 0;border-top:1px solid var(--line);font-size:14px;color:var(
 <p class="nota" style="font-size:14px">Serviço gratuito e sem compromisso, em fase de testes. O Tarivo não é afiliado ao Mercado Livre nem ao Mercado Pago. A conferência é baseada nos valores enviados e nas regras públicas vigentes; não é assessoria contábil ou jurídica.</p>
 </div>
 <script>/* contagem agregada de visitas por página e origem: sem cookies, sem IP, sem dados pessoais */
-try{var o=(new URLSearchParams(location.search).get("origem")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,40);fetch("https://vendaclara-vendas.vendaclara.workers.dev/v?p=conferencia&o="+encodeURIComponent(o),{mode:"no-cors",keepalive:true});}catch(e){}</script>
+try{var o=(new URLSearchParams(location.search).get("origem")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,40);fetch("https://vendaclara-vendas.vendaclara.workers.dev/v?p=conferencia&o="+encodeURIComponent(o),{mode:"no-cors",keepalive:true});if(o){document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){a.href=a.href.replace("subject=Confer%C3%AAncia%20gratuita%20de%20uma%20venda","subject=Confer%C3%AAncia%20gratuita%20de%20uma%20venda%20%5B"+encodeURIComponent(o)+"%5D");});document.querySelectorAll('a[href*="origem=conferencia"]').forEach(function(a){a.href=a.href.replace("origem=conferencia","origem=conferencia-"+o);});}}catch(e){}</script>
 </body>
 </html>
