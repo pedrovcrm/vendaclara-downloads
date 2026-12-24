@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://tarivo.com.br/prelancamento.html">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tarivo · lista de interessados</title>
-<meta name="description" content="Assistente de rentabilidade para vendedores do Mercado Livre. Entre na lista de interessados e no Programa Vendedores Fundadores, com até 10 vagas para testar o aplicativo antes do lançamento.">
+<meta name="description" content="Assistente de rentabilidade para vendedores do Mercado Livre. Programa Vendedores Fundadores: até 10 vendedores do Mercado Livre usam o aplicativo grátis por 30 dias, sem cartão. Peça sua vaga.">
 <style>
 :root{--fg:#14171f;--fg2:#4a5160;--fg3:#6b7280;--line:#e3e6ec;--bg:#f6f7f9;--brand:#0E5A4B;--brand2:#E3F0EC;--ok:#127a4a;--okbg:#e6f5ee;--warn:#9a5b00;--warnbg:#fff4e0}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:#fff;-webkit-font-smoothing:antialiased}
@@ -76,11 +76,12 @@ footer{padding:40px 0;border-top:1px solid var(--line);font-size:14px;color:var(
     <p class="nota" style="background:var(--brand2);border-radius:10px;padding:10px 12px"><b>Ferramentas grátis, sem cadastro:</b> <a href="check.html">Tarivo Check</a> · <a href="conferir-repasse.html?origem=lista">conferidor de repasse de uma venda</a> · <a href="devolucao-mercado-livre-o-que-conferir.html?origem=lista">guia de devolução</a> · <a href="calculadora.html?origem=lista">calculadora de lucro, promoção e anúncios</a> · <a href="demo.html">demonstração</a> · <a href="img/conferir-5-pedidos-mercado-livre.xlsx" download onclick="try{fetch('https://vendaclara-vendas.vendaclara.workers.dev/v?p=planilha&amp;o=lista',{mode:'no-cors',keepalive:true})}catch(e){}">planilha "Confira 5 pedidos"</a></p>
   </div>
   <form class="form" id="lista" method="post" action="https://vendaclara-vendas.vendaclara.workers.dev/interesse">
-    <h3 style="margin:0">Entre na lista</h3>
-    <p style="margin:6px 0 0;color:var(--fg2);font-size:15px">Avisamos quando o aplicativo abrir. Quem marcar a opção abaixo concorre a uma das 10 vagas do <a href="#fundadores">Programa Vendedores Fundadores</a>.</p>
+    <h3 style="margin:0">Peça sua vaga no Programa Vendedores Fundadores</h3>
+    <p style="margin:6px 0 0;color:var(--fg2);font-size:15px">Para quem vende no Mercado Livre (qualquer volume) e usa Windows 10 ou 11: <b>30 dias grátis</b> do aplicativo completo, sem cartão, sem cobrança automática e sem compromisso. Preço previsto depois: <b>R$ 19,90 por mês</b>, sem fidelidade. Respondemos por e-mail com o convite. <a href="#fundadores">Como funciona</a>.</p>
     <label for="nome">Nome (opcional)</label><input type="text" id="nome" name="nome" maxlength="80" autocomplete="name">
     <label for="email">E-mail</label><input type="email" id="email" name="email" required maxlength="250" autocomplete="email">
-    <label for="perfil">Você…</label>
+    <label class="op"><input type="checkbox" name="beta" value="sim"> <b>Quero uma vaga de Vendedor Fundador</b> (desmarque se prefere só ser avisado do lançamento)</label>
+    <label for="perfil">Você fabrica ou revende?</label>
     <select id="perfil" name="perfil"><option value="">Escolha</option><option value="fabrica">fabrica o que vende (3D, artesanato, confecção…)</option><option value="revende">revende produtos</option><option value="outro">outro</option></select>
     <label for="vendas">Vendas por mês, aproximadamente</label>
     <select id="vendas" name="vendas"><option value="">Escolha</option><option value="ate10">até 10</option><option value="10a50">10 a 50</option><option value="50a200">50 a 200</option><option value="mais200">mais de 200</option></select>
@@ -88,11 +89,10 @@ footer{padding:40px 0;border-top:1px solid var(--line);font-size:14px;color:var(
     <div class="opcoes"><label><input type="checkbox" name="canal" value="mercadolivre"> Mercado Livre</label><label><input type="checkbox" name="canal" value="shopee"> Shopee</label>
       <label><input type="checkbox" name="canal" value="amazon"> Amazon</label><label><input type="checkbox" name="canal" value="magalu"> Magalu</label>
       <label><input type="checkbox" name="canal" value="tiktok"> TikTok Shop</label><label><input type="checkbox" name="canal" value="outros"> outros</label></div>
-    <label class="op"><input type="checkbox" name="beta" value="sim"> Quero participar do Programa Vendedores Fundadores (até 10 vagas; 30 dias grátis, sem cartão)</label>
     <div class="isca" aria-hidden="true"><label for="site">Não preencha</label><input type="text" id="site" name="site" tabindex="-1" autocomplete="off"></div>
     <input type="hidden" name="origem" id="origem" value="">
     <label class="op consent"><input type="checkbox" name="consentimento" value="sim" required> <span>Autorizo o Tarivo a guardar meu nome, e-mail e as respostas deste formulário para me avisar do lançamento e me convidar para o Programa Vendedores Fundadores. Posso sair da lista a qualquer momento. <a href="privacidade.html">Privacidade</a></span></label>
-    <button class="btn" type="submit">Quero ser avisado</button>
+    <button class="btn" type="submit">Quero participar do programa</button>
     <p class="nota">Sem spam. Para sair: <a href="https://vendaclara-vendas.vendaclara.workers.dev/interesse/sair">vendaclara-vendas…/interesse/sair</a></p>
   </form>
 </div></div>
@@ -143,7 +143,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);font-size:14px;color:var(
   try {
     var cb = document.querySelector('input[name="beta"]'), bt = document.querySelector('#lista button[type="submit"]');
     function rotulo(){ bt.textContent = cb.checked ? "Quero participar do programa" : "Quero ser avisado"; }
-    if (new URLSearchParams(location.search).get("beta") === "1") cb.checked = true;
+    var q = new URLSearchParams(location.search); if (q.get("beta") === "1" || /^(google|conferidor|check|youtube-canal|youtube-video)$/.test(q.get("origem") || "")) cb.checked = true;  // chamadas dos Fundadores
     cb.addEventListener("change", rotulo); rotulo();
   } catch (e) {}
 </script>
